@@ -1,0 +1,63 @@
+{
+  "id": "user.reeldeck",
+  "name": "Reel Deck",
+  "version": "2.0.0",
+  "author": "Siseong Ahn",
+  "api": 2,
+  "entry": "index.html",
+  "window": { "width": 1240, "height": 900, "minWidth": 940, "minHeight": 660, "resizable": true, "titlebar": "transparent" },
+  "permissions": ["playback", "library", "artwork", "audio"],
+  "settings": [
+    { "key": "appearance", "type": "choice", "label": "Appearance", "default": "auto",
+      "options": [ { "value": "dark", "label": "Dark" }, { "value": "light", "label": "Light" }, { "value": "auto", "label": "Follow system" } ] },
+    { "key": "reelColor", "type": "choice", "label": "Reel color", "default": "gold",
+      "options": [ { "value": "gold", "label": "Gold anodized" }, { "value": "silver", "label": "Silver" }, { "value": "black", "label": "Black" } ] },
+    { "key": "reelSize", "type": "choice", "label": "Reel size", "default": "10",
+      "options": [ { "value": "10", "label": "10½ inch" }, { "value": "7", "label": "7 inch" } ] },
+    { "key": "speed", "type": "choice", "label": "Tape speed", "default": "7.5",
+      "options": [ { "value": "7.5", "label": "7½ ips" }, { "value": "15", "label": "15 ips" } ] },
+    { "key": "lamp", "type": "color", "label": "Meter lamp color", "default": "#ffb04a", "cssVar": "--rd-lamp" }
+  ],
+  "localizations": {
+    "ko": {
+      "name": "릴 덱",
+      "settings": { "appearance": "화면 모드", "reelColor": "릴 색", "reelSize": "릴 크기", "speed": "테이프 속도", "lamp": "미터 램프 색" },
+      "options": {
+        "appearance": { "dark": "다크", "light": "라이트", "auto": "시스템 설정 따르기" },
+        "reelColor": { "gold": "골드 아노다이징", "silver": "실버", "black": "블랙" },
+        "reelSize": { "10": "10½인치", "7": "7인치" },
+        "speed": { "7.5": "7½ ips", "15": "15 ips" }
+      },
+      "strings": {
+        "Not playing": "재생 중이 아님", "Untitled": "제목 없음", "No tape loaded": "테이프 없음",
+        "Previous": "이전 곡", "Rewind": "되감기", "Play": "재생", "Pause": "일시정지", "Stop": "정지",
+        "Fast forward": "빨리 감기", "Next": "다음 곡", "Shuffle": "셔플", "Repeat": "반복",
+        "Repeat: off": "반복: 안 함", "Repeat: one": "반복: 한 곡", "Repeat: all": "반복: 전체", "Repeat: list once": "반복: 목록 한 번",
+        "Volume": "볼륨", "Equalizer": "이퀄라이저", "Equalizer preset": "이퀄라이저 프리셋", "Open equalizer": "이퀄라이저 열기",
+        "Position": "재생 위치", "Tracks": "곡", "Library": "보관함", "Playlists": "재생목록",
+        "Power": "전원", "Mute": "음소거", "Reel size": "릴 크기", "Tape speed": "테이프 속도",
+        "Back to the start": "처음으로", "Drag a reel to wind the tape": "릴을 끌어 테이프 감기"
+      }
+    },
+    "ja": {
+      "name": "リールデッキ",
+      "settings": { "appearance": "外観", "reelColor": "リールの色", "reelSize": "リールサイズ", "speed": "テープ速度", "lamp": "メーターランプの色" },
+      "options": {
+        "appearance": { "dark": "ダーク", "light": "ライト", "auto": "システムに合わせる" },
+        "reelColor": { "gold": "ゴールドアルマイト", "silver": "シルバー", "black": "ブラック" },
+        "reelSize": { "10": "10号(10½インチ)", "7": "7号(7インチ)" },
+        "speed": { "7.5": "19cm/s", "15": "38cm/s" }
+      },
+      "strings": {
+        "Not playing": "再生していません", "Untitled": "タイトルなし", "No tape loaded": "テープなし",
+        "Previous": "前へ", "Rewind": "巻き戻し", "Play": "再生", "Pause": "一時停止", "Stop": "停止",
+        "Fast forward": "早送り", "Next": "次へ", "Shuffle": "シャッフル", "Repeat": "リピート",
+        "Repeat: off": "リピート: オフ", "Repeat: one": "リピート: 1曲", "Repeat: all": "リピート: すべて", "Repeat: list once": "リピート: リストを1回",
+        "Volume": "音量", "Equalizer": "イコライザ", "Equalizer preset": "イコライザプリセット", "Open equalizer": "イコライザを開く",
+        "Position": "再生位置", "Tracks": "曲", "Library": "ライブラリ", "Playlists": "プレイリスト",
+        "Power": "電源", "Mute": "消音", "Reel size": "リールサイズ", "Tape speed": "テープ速度",
+        "Back to the start": "先頭へ", "Drag a reel to wind the tape": "リールをドラッグしてテープを巻く"
+      }
+    }
+  }
+}

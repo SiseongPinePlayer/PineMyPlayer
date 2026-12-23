@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spin Room</title>
+<link rel="stylesheet" href="pine://sdk/pine.css">
+<link rel="stylesheet" href="spinroom.css">
+<script src="pine://sdk/pine.js"></script>
+</head>
+<body>
+<!-- 창 끌기 — 맨 위 제목 줄만(다른 곳의 단추 · 노브 · 진행 바 클릭을 막지 않게) -->
+<div id="dragbar" data-pine-drag></div>
+<!-- 방 — 창 크기에 맞춰 1200×750 무대를 키운다 -->
+<div id="room">
+  <div id="stage">
+    <div id="world">
+      <div id="plane">
+        <div id="plinthSide"></div>
+        <div id="plinth"></div>
+        <!-- 플래터(턴테이블 원판) — 두께 · 스트로보 점 테두리 · 고무 매트. 재생 중 레코드와 함께 돈다 -->
+        <div id="platterShadow"></div>
+        <div class="platterSide" style="--z: 2px"></div>
+        <div class="platterSide" style="--z: 5px"></div>
+        <div class="platterSide" style="--z: 8px"></div>
+        <div class="platterSide" style="--z: 11px"></div>
+        <div id="platter"><div id="platterMat"></div><div id="strobe"></div></div>
+
+        <div id="discWrap" title="Play / Pause">
+          <div id="recordShadow"></div>
+          <div id="discEdge"></div>
+          <div id="disc">
+            <div id="grooves"></div>
+            <div id="gaps"></div>
+            <div id="label">
+              <div id="labelArt"><span id="labelBand"><b id="labelTitle"></b><i id="labelArtist"></i></span></div>
+              <img id="labelImg" alt="" hidden>
+            </div>
+          </div>
+          <div id="sheen"></div>
+          <div id="spindle"></div>
+        </div>
+
+        <!-- 톤암: 받침 · 기둥 · 팔(받침에서 돈다) -->
+        <div id="armRest"></div>
+        <div id="armBase"></div>
+        <div id="armShadowPivot"><div id="armShadow"></div></div>
+        <div id="armPivot"><div id="arm">
+          <!-- 실사형 톤암 — 받침(피벗)이 (110,60), 바늘 끝이 (580,60) -->
+          <svg id="armSvg" viewBox="0 0 640 120" width="640" height="120" aria-hidden="true">
+            <defs>
+              <linearGradient id="chromeV" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#4a4d53"/><stop offset=".18" stop-color="#d9dce1"/><stop offset=".34" stop-color="#ffffff"/>
+                <stop offset=".5" stop-color="#9ea2a9"/><stop offset=".68" stop-color="#eef0f3"/><stop offset=".86" stop-color="#6b6f76"/>
+                <stop offset="1" stop-color="#2e3035"/>
+              </linearGradient>
+              <linearGradient id="chromePlate" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#f4f5f7"/><stop offset=".45" stop-color="#c3c7cd"/><stop offset=".55" stop-color="#e9ebee"/>
+                <stop offset="1" stop-color="#7e838a"/>
+              </linearGradient>
+              <radialGradient id="chromeDot" cx=".35" cy=".3" r=".8">
+                <stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#b9bdc3"/><stop offset="1" stop-color="#43464c"/>
+              </radialGradient>
+              <pattern id="knurl" width="3" height="4" patternUnits="userSpaceOnUse">
+                <rect width="1" height="4" fill="rgba(0,0,0,.32)"/><rect x="1" width=".6" height="4" fill="rgba(255,255,255,.25)"/>
+              </pattern>
+              <linearGradient id="cartBody" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#3a3b40"/><stop offset=".3" stop-color="#16171a"/><stop offset="1" stop-color="#050506"/>
+              </linearGradient>
+            </defs>
+
+            <!-- 카운터웨이트: 널링 링 · 검은 눈금 링 · 끝 마개 -->
+            <rect x="14" y="38" width="20" height="44" rx="5" fill="url(#chromeV)"/>
+            <rect x="30" y="36" width="40" height="48" rx="4" fill="url(#chromeV)"/><rect x="30" y="36" width="40" height="48" rx="4" fill="url(#knurl)"/>
+            <rect x="66" y="37" width="9" height="46" rx="2" fill="#141416"/>
+            <g fill="#e8e8e8" opacity=".75"><rect x="69" y="42" width="1" height="4"/><rect x="69" y="50" width="1" height="3"/><rect x="69" y="57" width="1" height="6"/><rect x="69" y="67" width="1" height="3"/><rect x="69" y="74" width="1" height="4"/></g>
+            <rect x="75" y="48" width="22" height="24" rx="3" fill="url(#chromeV)"/>
+
+            <!-- 짐벌 피벗 -->
+            <rect x="94" y="40" width="34" height="40" rx="6" fill="url(#chromeV)" stroke="rgba(0,0,0,.35)" stroke-width=".8"/>
+            <circle cx="110" cy="60" r="11" fill="url(#chromeDot)" stroke="#2c2e33" stroke-width="1.2"/>
+            <circle cx="110" cy="60" r="3.2" fill="#1b1c1f"/>
+            <!-- 안티스케이팅 추 팔 -->
+            <rect x="104" y="80" width="3" height="16" fill="url(#chromeV)"/><circle cx="105.5" cy="99" r="3.5" fill="url(#chromeDot)"/>
+
+            <!-- 암 파이프(크롬): 겹친 선으로 둥근 원통의 빛 -->
+            <g fill="none" stroke-linecap="round">
+              <path d="M128 60 L452 60 Q494 60 524 80" stroke="#2a2c31" stroke-width="11"/>
+              <path d="M128 60 L452 60 Q494 60 524 80" stroke="#8d9198" stroke-width="9"/>
+              <path d="M128 60 L452 60 Q494 60 524 80" stroke="#d6d9de" stroke-width="5.5"/>
+              <path d="M128 58.4 L452 58.4 Q493 58.4 523 78.4" stroke="#ffffff" stroke-width="1.6" opacity=".95"/>
+            </g>
+            <!-- 파이프 이음 칼라 -->
+            <rect x="128" y="53" width="12" height="14" rx="2" fill="url(#chromeV)"/>
+
+            <!-- 헤드셸 · 카트리지 · 바늘(오프셋 각도) -->
+            <g transform="rotate(-20 580 60)">
+              <rect x="508" y="51" width="16" height="18" rx="3" fill="url(#chromeV)"/>
+              <path d="M520 46 L566 46 Q571 46 571 51 L571 69 Q571 74 566 74 L520 74 Z" fill="url(#chromePlate)" stroke="rgba(0,0,0,.4)" stroke-width=".8"/>
+              <rect x="532" y="50" width="20" height="4" rx="2" fill="#2a2c30"/><rect x="532" y="66" width="20" height="4" rx="2" fill="#2a2c30"/>
+              <circle cx="540" cy="52" r="1.6" fill="#d8dadd"/><circle cx="540" cy="68" r="1.6" fill="#d8dadd"/>
+              <!-- 핑거 리프트 -->
+              <path d="M556 46 Q560 30 576 24 L590 22" fill="none" stroke="#5d6168" stroke-width="3.6" stroke-linecap="round"/>
+              <path d="M556 46 Q560 30 576 24 L590 22" fill="none" stroke="#eef0f3" stroke-width="1.6" stroke-linecap="round"/>
+              <!-- 카트리지 앞부분 -->
+              <path d="M566 50 L577 52 L577 68 L566 70 Z" fill="url(#cartBody)"/>
+              <rect x="566" y="50" width="2.2" height="20" fill="#c8a24a"/>
+              <!-- 캔틸레버와 다이아몬드 바늘 -->
+              <line x1="576" y1="60" x2="580" y2="60" stroke="#d9b45a" stroke-width="1.3"/>
+              <circle cx="580" cy="60" r="1.1" fill="#ffffff"/>
+            </g>
+          </svg>
+        </div></div>
+        <div id="armPost"></div>
+
+        <!-- 노브 · 램프 -->
+        <div class="knob" id="volKnob" title="Volume"><div class="knobSide"></div><div class="knobTop"><i></i></div></div>
+        <div id="volLamps"></div>
+        <div class="knob" id="startKnob" title="Start / Stop"><div class="knobSide"></div><div class="knobTop"><i></i></div></div>
+        <div id="sideLamps"><span class="lamp" id="lampA"></span><span class="lamp" id="lampB"></span><b id="sideLetter">A</b></div>
+      </div>
+    </div>
+    <div id="visitors"></div>
+  </div>
+  <div id="light"></div>
+  <div id="tint"></div>
+  <div id="grain"></div>
+</div>
+
+<!-- 지금 곡 -->
+<section id="info">
+  <div id="npHead"><span class="tri">▶</span> <span data-pine-i18n>Now Playing</span></div>
+  <div id="npTitle">—</div>
+  <div id="npArtist"></div>
+  <div id="npAlbum"></div>
+  <div id="npTime"><div id="dots"></div><span id="npClock">0:00 / 0:00</span></div>
+  <div id="npSide"></div>
+  <div id="npPlayed"></div>
+  <div id="npControls">
+    <button id="bPrev" title="Previous" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+    <button id="bPlay" title="Play / Pause" aria-label="Play / Pause"><svg viewBox="0 0 24 24"><path id="playPath" d="M7 4v16l13-8z"/></svg></button>
+    <button id="bNext" title="Next" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+    <button id="bCrate" title="Crate" aria-label="Crate" aria-pressed="false" aria-controls="crate"><svg viewBox="0 0 24 24"><path d="M3 8h18v12H3zM5 4h14v2H5zM9 11h6v2H9z"/></svg></button>
+  </div>
+</section>
+
+<!-- 음반 상자: 플레이리스트 · 곡 목록 -->
+<aside id="crate" role="dialog" aria-label="Crate" hidden>
+  <div id="crateHead">
+    <pine-list-info id="listinfo"></pine-list-info>
+    <pine-search id="search" for="tracks"></pine-search>
+    <button id="crateClose" title="Close" aria-label="Close">×</button>
+  </div>
+  <div id="crateBody">
+    <div id="crateSide" data-pine-drop="playlists">
+      <div class="crateTitle" data-pine-i18n>Playlists</div>
+      <pine-playlists id="playlists" data-pine-drop="off"></pine-playlists>
+    </div>
+    <pine-tracklist id="tracks" columns="index title artist album time"></pine-tracklist>
+  </div>
+</aside>
+
+<canvas id="sampler" width="16" height="16" hidden></canvas>
+<script src="spinroom.js"></script>
+</body>
+</html>

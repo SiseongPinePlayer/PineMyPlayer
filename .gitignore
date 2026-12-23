@@ -1,0 +1,12 @@
+# Owned and rewritten by the Pine Player app
+.claude/
+CLAUDE.md
+AGENTS.md
+.pine-authoring.json
+
+# Build output (attached to GitHub Releases instead)
+dist/
+*.myplayer
+*.pineskin
+
+.DS_Store

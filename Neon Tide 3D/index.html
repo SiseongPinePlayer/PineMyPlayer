@@ -1,0 +1,45 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="pine://sdk/pine.css">
+<link rel="stylesheet" href="neontide3d.css">
+<script src="pine://sdk/pine.js"></script>
+</head>
+<body>
+  <canvas id="scene"></canvas>
+  <div id="titlebar" data-pine-drag></div>
+
+  <header id="info" class="ui">
+    <div id="title"></div>
+    <div id="artist"></div>
+  </header>
+  <div id="scenePick" class="ui">
+    <button id="sceneBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="sceneMenu" title="Choose scene" aria-label="Choose scene">
+      <span id="sceneMode"></span><span id="sceneName"></span>
+      <svg viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M7 10l5 5 5-5z"/></svg>
+    </button>
+    <ul id="sceneMenu" role="menu" hidden></ul>
+  </div>
+  <div id="nogl" hidden data-pine-i18n>This Mac cannot draw WebGL 2 graphics.</div>
+
+  <pine-caption id="caption" next="off" karaoke="off"></pine-caption>
+
+  <footer id="dock" class="ui" data-pine-bottom-bar>
+    <div id="art"><img id="artImg" alt="" hidden></div>
+    <div id="mid">
+      <pine-seek></pine-seek>
+      <div id="row">
+        <pine-transport buttons="shuffle prev play next repeat"></pine-transport>
+        <div id="right">
+          <button id="nextScene" class="pine-btn" title="Next scene" aria-label="Next scene">
+            <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M12 2l2.2 6.6L21 9l-5.4 4.1L17.5 20 12 16l-5.5 4 1.9-6.9L3 9l6.8-.4z"/></svg>
+          </button>
+          <pine-volume></pine-volume>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="models.js"></script>
+  <script src="pine-model.js"></script>
+  <script src="shaders.js"></script>
+  <script src="neontide3d.js"></script>
+</body></html>

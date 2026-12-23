@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Christmas Card</title>
+<!-- Christmas Card — 1280×800 고정 무대의 크리스마스 카드. 창 크기에 맞춰 키운다.
+     왼쪽: 인사말 · 서명(The Pine Player Team) · 폴라로이드 앨범아트 · 곡 정보 · 손그림 버튼
+     오른쪽: 손그림 상자 안의 재생목록 · 레벨미터 / 아래: 트리 · 눈 언덕 / 위: 내리는 눈(캔버스) -->
+<link rel="stylesheet" href="pine://sdk/pine.css">
+<link rel="stylesheet" href="card.css">
+<script src="pine://sdk/pine.js"></script>
+</head>
+<body>
+<div id="titlebar" data-pine-drag></div>
+
+<div id="stage">
+  <div id="card">
+    <svg id="sky" class="layer" width="1248" height="768" viewBox="0 0 1248 768" aria-hidden="true"></svg>
+    <svg id="trees" class="layer" width="1248" height="768" viewBox="0 0 1248 768" aria-hidden="true"></svg>
+    <canvas id="snow" class="layer"></canvas>
+
+    <!-- 인사말 -->
+    <section id="greeting">
+      <h1>Merry Christmas</h1>
+      <h2>&amp; a Happy New Year <span id="year">2027</span>!</h2>
+      <p>Wishing you a season wrapped in warm lights, good company<br>and your favorite songs. May the new year sound wonderful.</p>
+      <div id="sign"><span>With love,</span><b>— The Pine Player Team</b></div>
+    </section>
+
+    <!-- 지금 곡 -->
+    <section id="now">
+      <figure id="polaroid">
+        <div id="tape1" class="tape"></div><div id="tape2" class="tape"></div>
+        <div id="photo"><div id="photoPh">♪</div><img id="art" alt="" hidden></div>
+        <figcaption id="caption"></figcaption>
+      </figure>
+      <div id="info">
+        <div id="kicker">now playing ♪</div>
+        <div id="title"></div>
+        <div id="artist"></div>
+        <div id="prog" title="Position" data-pine-drag="off"><svg id="progSvg" width="290" height="26" viewBox="0 0 290 26"></svg></div>
+        <div id="times"><span id="pos">0:00</span><span id="dur">0:00</span></div>
+        <div id="buttons">
+          <button id="prevBtn" class="hb" title="Previous" aria-label="Previous"><svg width="44" height="44" viewBox="0 0 44 44"></svg></button>
+          <button id="playBtn" class="hb big" title="Play / Pause" aria-label="Play / Pause"><svg width="58" height="58" viewBox="0 0 58 58"></svg></button>
+          <button id="nextBtn" class="hb" title="Next" aria-label="Next"><svg width="44" height="44" viewBox="0 0 44 44"></svg></button>
+        </div>
+        <div id="modes">
+          <button id="shufBtn" class="word" title="Shuffle">shuffle</button>
+          <button id="rptBtn" class="word" title="Repeat">repeat</button>
+          <div id="vol" title="Volume" data-pine-drag="off"><svg id="volSvg" width="104" height="24" viewBox="0 0 104 24"></svg></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 재생목록 -->
+    <section id="playlist" class="hbox">
+      <svg class="frame" aria-hidden="true"></svg>
+      <div id="plHead">
+        <span id="plTitle">Playlist</span>
+        <label id="plName"><span id="plNameText">—</span><select id="plSel" aria-label="Playlist"></select></label>
+        <span id="plCount"></span>
+      </div>
+      <div id="plScroll" data-pine-drag="off"><div id="plInner"></div></div>
+    </section>
+
+    <!-- 레벨미터 -->
+    <section id="meter" class="hbox">
+      <svg class="frame" aria-hidden="true"></svg>
+      <div id="meterHead">level meter</div>
+      <canvas id="meterCv"></canvas>
+    </section>
+
+    <!-- 구매 안내(앱이 App Store 페이지를 연다 — features "openStore") -->
+    <footer id="store" hidden>
+      <span>Love this card? Make every day sound this good —</span>
+      <button id="storeBtn" title="Open Pine Player Pro on the App Store">Get Pine Player Pro on the App Store <b>→</b></button>
+    </footer>
+  </div>
+</div>
+
+<script src="trad.js"></script>
+<script src="card.js"></script>
+</body>
+</html>

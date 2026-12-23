@@ -1,0 +1,13 @@
+:root {
+  color-scheme: dark;
+  --pine-bg: #422c60;
+  --pine-panel: #513566;
+  --pine-side: #7d4974;
+  --pine-text: #fff8f1;
+  --pine-muted: #ead9e4;
+  --pine-accent: #ffe0b6;
+  --pine-accent-text: #593449;
+  --pine-line: #ffffff30;
+  --pine-row-alt: #ffffff18;
+  --pine-radius: 17px;
+}

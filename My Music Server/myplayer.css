@@ -1,0 +1,177 @@
+/* Music Server — 블랙 알루미늄 뮤직 서버 콘셉트 */
+:root {
+  --pine-accent: #f5a524;
+  --pine-accent-text: #1a1206;
+  --pine-accent-soft: color-mix(in srgb, var(--pine-accent) 16%, transparent);
+  --pine-font: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  --pine-font-size: 12.5px;
+  --pine-radius: 4px;
+  --pine-row-height: 26px;
+
+  /* 다크(기본) — 블랙 섀시 */
+  --pine-bg: #0d0d0f;
+  --pine-panel: #141417;
+  --pine-side: #111113;
+  --pine-line: #26262b;
+  --pine-text: #e6e6ea;
+  --pine-muted: #85858d;
+  --pine-select: color-mix(in srgb, var(--pine-accent) 22%, transparent);
+  --pine-row-alt: rgba(255, 255, 255, 0.022);
+
+  --chassis-a: #2a2a2e;
+  --chassis-b: #161618;
+  --chassis-edge: #3a3a40;
+  --engrave: #9a9aa2;
+  --display-bg: #050607;
+  --display-text: #f2f2f2;
+  --display-dim: #7d8088;
+  --an-bg: #070708;
+  --an-grid: rgba(255, 255, 255, 0.07);
+  --an-label: #6b6b73;
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    /* 라이트 — 실버 섀시(디스플레이는 그대로 검정) */
+    --pine-bg: #e9e9ec;
+    --pine-panel: #f7f7f8;
+    --pine-side: #efeff2;
+    --pine-line: #d4d4da;
+    --pine-text: #1c1c1f;
+    --pine-muted: #6c6c73;
+    --pine-row-alt: rgba(0, 0, 0, 0.025);
+    --pine-accent-text: #1a1206;
+    --chassis-a: #d9d9dc;
+    --chassis-b: #b5b5ba;
+    --chassis-edge: #f2f2f4;
+    --engrave: #4b4b52;
+    --an-bg: #0b0b0d;
+  }
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; overflow: hidden; }
+body { background: var(--pine-bg); color: var(--pine-text); font: var(--pine-font-size)/1.35 var(--pine-font); -webkit-user-select: none; user-select: none; }
+
+#app { height: 100%; display: flex; flex-direction: column; gap: 10px;
+  padding: calc(var(--pine-titlebar-height) + 6px) 12px 12px; }
+
+.tag { display: inline-block; padding: 1px 6px; border-radius: 3px; font-size: 10px; letter-spacing: .06em;
+  border: 1px solid currentColor; line-height: 14px; white-space: nowrap; }
+.tag:empty, .tag[hidden] { display: none; }
+
+/* 제목 막대 자리(신호등 줄) — 여기서 창을 끈다 */
+#titlebar { position: fixed; top: 0; left: 0; right: 0; height: calc(var(--pine-titlebar-height) + 6px); z-index: 50; }
+
+/* ── 서버 본체 ── */
+#server { flex: none; }
+#chassis {
+  position: relative; display: flex; align-items: stretch; gap: 18px; height: 172px; padding: 16px 20px;
+  border-radius: 8px;
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,.018) 0 1px, transparent 1px 3px),
+    linear-gradient(180deg, var(--chassis-a), var(--chassis-b));
+  box-shadow: inset 0 1px 0 var(--chassis-edge), inset 0 -1px 0 rgba(0,0,0,.5), 0 8px 24px rgba(0,0,0,.35);
+}
+#badge { flex: none; width: 150px; display: flex; flex-direction: column; justify-content: center; gap: 6px; }
+#led { width: 7px; height: 7px; border-radius: 50%; background: #3a2a10; box-shadow: inset 0 0 2px #000; }
+body.playing #led { background: var(--pine-accent); box-shadow: 0 0 8px var(--pine-accent); }
+/* 로고 — 전부 대문자, 곡선을 누른 엔지니어링 고딕(DIN — macOS 기본 글꼴, 바깥 글꼴은 못 읽는다) */
+#brand { font-family: "DIN Alternate", "DIN Condensed", "Avenir Next Condensed", "Helvetica Neue", sans-serif;
+  font-size: 17px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em;
+  line-height: 1; color: var(--engrave); white-space: nowrap;
+  text-shadow: 0 1px 0 rgba(255,255,255,.06), 0 -1px 0 rgba(0,0,0,.55); }
+
+#display {
+  flex: 1; min-width: 0; display: flex; gap: 16px; align-items: center; padding: 12px 16px;
+  background: var(--display-bg); border-radius: 4px; color: var(--display-text);
+  box-shadow: inset 0 0 0 1px #000, inset 0 2px 10px rgba(0,0,0,.9), 0 0 0 2px rgba(0,0,0,.35);
+}
+#artBox { position: relative; flex: none; width: 116px; height: 116px; border-radius: 3px; overflow: hidden;
+  background: #16171a; display: grid; place-items: center; }
+#artPh { font-size: 40px; color: #3b3d44; }
+#art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+#info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+#dTitle, #dArtist, #dAlbum { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#dTitle { font-size: 19px; font-weight: 500; letter-spacing: .01em; }
+#dArtist { font-size: 13px; color: var(--pine-accent); }
+#dAlbum { font-size: 12px; color: var(--display-dim); }
+#dMeta { display: flex; gap: 6px; margin-top: 4px; color: var(--display-dim); overflow: hidden; }
+#dState { color: var(--pine-accent); }
+#dSeek { display: flex; align-items: center; gap: 10px; margin-top: 8px; font-size: 11px; color: var(--display-dim);
+  font-variant-numeric: tabular-nums; }
+#dSeek span { width: 42px; flex: none; }
+#tDur { text-align: right; }
+#bar { position: relative; flex: 1; height: 14px; cursor: pointer; }
+#bar::before { content: ""; position: absolute; left: 0; right: 0; top: 6px; height: 2px; background: #2a2c31; border-radius: 1px; }
+#barFill { position: absolute; left: 0; top: 6px; height: 2px; width: 0; background: var(--pine-accent); border-radius: 1px; }
+#barKnob { position: absolute; top: 3px; width: 8px; height: 8px; margin-left: -4px; left: 0; border-radius: 50%;
+  background: var(--display-text); opacity: 0; transition: opacity .15s; }
+#bar:hover #barKnob { opacity: 1; }
+
+#controls { flex: none; width: 236px; display: flex; flex-direction: column; justify-content: center; gap: 14px; }
+#transport { gap: 8px; }
+#transport .pine-btn {
+  width: 36px; height: 36px; color: var(--engrave);
+  background: linear-gradient(180deg, var(--chassis-a), var(--chassis-b));
+  box-shadow: inset 0 1px 0 var(--chassis-edge), 0 1px 3px rgba(0,0,0,.5), 0 0 0 1px rgba(0,0,0,.35);
+}
+#transport .pine-btn:hover { color: var(--pine-text); }
+#transport .pine-btn:active { box-shadow: inset 0 2px 4px rgba(0,0,0,.6); }
+#transport .pine-btn.on { color: var(--pine-accent); }
+#transport .pine-btn-play { width: 48px; height: 48px; color: var(--pine-accent); }
+#volRow { display: flex; align-items: center; gap: 8px; }
+.lbl { font-size: 8.5px; letter-spacing: .16em; color: var(--engrave); }
+#volume { flex: 1; min-width: 0; display: flex; align-items: center; gap: 6px; color: var(--engrave); }
+#volume input[type=range] { flex: 1; min-width: 0; }
+
+/* ── 애널라이저 ── */
+#analyzer { flex: 1 1 200px; min-height: 140px; display: flex; gap: 10px; }
+.an { position: relative; flex: 1; min-width: 0; display: flex; flex-direction: column;
+  background: var(--an-bg); border-radius: 6px; padding: 8px 10px 6px;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.05), inset 0 2px 12px rgba(0,0,0,.8); }
+.anHead { display: flex; justify-content: space-between; align-items: baseline; color: var(--an-label); font-size: 10px;
+  letter-spacing: .1em; font-variant-numeric: tabular-nums; }
+.anHead b { color: var(--pine-accent); font-size: 12px; }
+.an canvas { flex: 1; min-height: 0; width: 100%; display: block; }
+
+/* ── 아래 세 칸 ── */
+#lists { flex: 1 1 260px; min-height: 220px; display: grid; grid-template-columns: minmax(170px, 0.75fr) minmax(360px, 2.2fr) minmax(200px, 1fr); gap: 10px; }
+.pane { min-width: 0; min-height: 0; display: flex; flex-direction: column; background: var(--pine-panel);
+  border-radius: 6px; box-shadow: 0 0 0 1px var(--pine-line); overflow: hidden; }
+.paneHead { flex: none; height: 36px; display: flex; align-items: center; gap: 10px; padding: 0 12px;
+  border-bottom: 1px solid var(--pine-line); font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--pine-muted); font-weight: 600; }
+.paneHead .tag { color: var(--pine-accent); text-transform: none; letter-spacing: .04em; font-weight: 500; }
+.paneBody { flex: 1; min-height: 0; overflow-y: auto; }
+
+#playlists .pine-playlists-list { padding: 6px; }
+#playlists .pine-playlists-list li { padding: 5px 8px; border-radius: 4px; }
+#playlists .pine-playlists-list li.current { background: var(--pine-accent-soft); color: var(--pine-accent); }
+
+#paneMusic .paneHead { text-transform: none; letter-spacing: 0; font-weight: 400; }
+#listinfo { flex: 1; min-width: 0; overflow: hidden; }
+#listinfo .pine-listname { color: var(--pine-text); font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#search { flex: 0 1 200px; }
+#search .pine-search-input { padding: 3px 8px; font-size: 12px; background: var(--pine-bg); }
+#tracks { flex: 1; min-height: 0; }
+#tracks .pine-row.playing .c-title, #tracks .pine-row.playing .c-index::before { color: var(--pine-accent); }
+
+#upNext { list-style: none; margin: 0; padding: 6px; counter-reset: n; }
+#upNext li { display: flex; align-items: center; gap: 9px; padding: 5px 6px; border-radius: 4px; cursor: default; }
+#upNext li:hover { background: var(--pine-row-alt); }
+#upNext li.click { cursor: pointer; }
+#upNext .no { flex: none; width: 18px; text-align: right; color: var(--pine-muted); font-size: 10.5px; font-variant-numeric: tabular-nums; }
+#upNext .th { position: relative; flex: none; width: 34px; height: 34px; border-radius: 3px; overflow: hidden;
+  display: grid; place-items: center; color: rgba(255,255,255,.75); font-size: 13px; font-weight: 600; }
+#upNext .th img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+#upNext .tx { min-width: 0; flex: 1; }
+#upNext .t1, #upNext .t2 { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#upNext .t2 { color: var(--pine-muted); font-size: 11px; }
+#upNext .tm { flex: none; color: var(--pine-muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+#upNext li.reserved .no { color: var(--pine-accent); }
+#upNext .empty { color: var(--pine-muted); justify-content: center; padding: 24px 0; }
+
+@media (max-width: 1060px) {
+  #badge { width: 112px; }
+  #brand { font-size: 13px; letter-spacing: .06em; }
+}

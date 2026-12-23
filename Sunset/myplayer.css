@@ -1,0 +1,99 @@
+/* Sunset — 저녁 노을 그라데이션 */
+:root {
+  --sky-top: #ffb36b;
+  --sky-mid: #ff7b6e;
+  --sky-low: #c86fc9;
+  --sky-end: #6c5bd4;
+  --pine-accent: #ffffff;
+  --pine-accent-text: #e2596b;
+  --pine-text: #ffffff;
+  --pine-muted: rgba(255, 255, 255, .78);
+  --pine-row-alt: rgba(255, 255, 255, .18);
+  --glow: rgba(255, 214, 150, .55);
+  --pine-radius: 18px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --sky-top: #e8783f;
+    --sky-mid: #c2456a;
+    --sky-low: #6e2f8a;
+    --sky-end: #23184a;
+    --pine-accent: #ffd9a8;
+    --pine-accent-text: #6e2f8a;
+    --pine-text: #fff3e6;
+    --pine-muted: rgba(255, 236, 220, .7);
+    --pine-row-alt: rgba(255, 255, 255, .12);
+    --glow: rgba(255, 170, 90, .4);
+  }
+}
+
+html, body { height: 100%; margin: 0; }
+body {
+  display: flex; flex-direction: column; overflow: hidden;
+  color: var(--pine-text); font-family: var(--pine-font);
+  background: linear-gradient(175deg, var(--sky-top) 0%, var(--sky-mid) 35%, var(--sky-low) 70%, var(--sky-end) 100%);
+  background-color: var(--sky-mid);
+  position: relative;
+}
+#titlebar { position: fixed; top: 0; left: 0; right: 0; height: calc(var(--pine-titlebar-height) + 6px); min-height: 28px; z-index: 50; }
+
+/* 지는 해의 은은한 빛 */
+.sun {
+  position: absolute; left: 50%; top: 38%; width: 140%; aspect-ratio: 1;
+  transform: translate(-50%, -50%); pointer-events: none;
+  background: radial-gradient(circle, var(--glow) 0%, transparent 55%);
+}
+
+main {
+  position: relative; flex: 1; min-height: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 14px; padding: calc(var(--pine-titlebar-height) + 12px) 24px 6px;
+}
+
+/* 앨범 아트 — 창에 맞춰 크게, 정사각 */
+#artBox {
+  --pine-art-size: min(calc(100vw - 56px), calc(100vh - 250px));
+  width: var(--pine-art-size); height: var(--pine-art-size);
+  border-radius: var(--pine-radius);
+  background: rgba(255, 255, 255, .16);
+  position: relative;
+  box-shadow: 0 18px 40px rgba(60, 10, 60, .35), 0 0 0 1px rgba(255, 255, 255, .18);
+  overflow: hidden; flex: none;
+}
+#artBox::before {           /* 앨범 아트가 없을 때 보이는 음표 */
+  content: "♪"; position: absolute; inset: 0; display: grid; place-items: center;
+  font-size: calc(var(--pine-art-size) * .35); color: rgba(255, 255, 255, .6);
+}
+#art { position: relative; width: 100%; height: 100%; display: block; }
+#art .pine-art { border-radius: var(--pine-radius); box-shadow: none; background: transparent; }
+
+/* 곡 제목 */
+pine-now-playing { width: 100%; text-align: center; text-shadow: 0 1px 8px rgba(80, 20, 60, .3); }
+pine-now-playing .pine-title, pine-now-playing .pine-subtitle {
+  display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+pine-now-playing .pine-title { font-size: 17px; font-weight: 700; letter-spacing: .01em; }
+pine-now-playing .pine-subtitle { font-size: 13px; margin-top: 3px; color: var(--pine-muted); }
+
+/* 재생 단추 */
+pine-transport { gap: 22px; color: var(--pine-text); }
+pine-transport .pine-btn { width: 38px; height: 38px; }
+pine-transport .pine-btn svg { width: 20px; height: 20px; }
+pine-transport .pine-btn-play {
+  width: 58px; height: 58px;
+  box-shadow: 0 8px 22px rgba(80, 20, 70, .35);
+}
+pine-transport .pine-btn-play svg { width: 26px; height: 26px; }
+
+/* 맨 아래 스펙트럼 — 막대 24개를 처음부터 그려 두고(쉴 때도 바닥선이 보이게) 높이만 바꾼다 */
+#spectrum {
+  position: relative; z-index: 1; flex: none; box-sizing: border-box;
+  height: 72px; padding: 6px 14px 12px;
+  display: flex; align-items: flex-end; gap: 3px;
+}
+#spectrum i {
+  flex: 1; min-width: 2px; border-radius: 3px 3px 0 0;
+  height: calc(6% + var(--v, 0) * 94%);
+  background: linear-gradient(to top, rgba(255, 255, 255, .45), rgba(255, 228, 190, 1));
+  box-shadow: 0 0 8px rgba(255, 210, 160, .35);
+}

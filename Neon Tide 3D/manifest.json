@@ -1,0 +1,260 @@
+{
+  "id": "user.neontide3d",
+  "name": "Neon Tide 3D",
+  "version": "1.6.0",
+  "author": "Siseong Ahn",
+  "api": 2,
+  "entry": "index.html",
+  "window": {
+    "width": 1120,
+    "height": 660,
+    "minWidth": 640,
+    "minHeight": 420,
+    "resizable": true,
+    "titlebar": "transparent"
+  },
+  "permissions": [
+    "playback",
+    "artwork",
+    "audio",
+    "lyrics"
+  ],
+  "settings": [
+    {
+      "key": "scene",
+      "type": "choice",
+      "label": "Scene",
+      "default": "random",
+      "options": [
+        {
+          "value": "random",
+          "label": "Random"
+        },
+        {
+          "value": "crystal",
+          "label": "Liquid Crystal"
+        },
+        {
+          "value": "nebula",
+          "label": "Particle Nebula"
+        },
+        {
+          "value": "tunnel",
+          "label": "Spectrum Tunnel"
+        },
+        {
+          "value": "terrain",
+          "label": "Neon Terrain"
+        },
+        {
+          "value": "fractal",
+          "label": "Fractal"
+        },
+        {
+          "value": "boombox",
+          "label": "Boombox Fleet"
+        },
+        {
+          "value": "ducks",
+          "label": "Duck Parade"
+        },
+        {
+          "value": "whale",
+          "label": "Whale Voyage"
+        },
+        {
+          "value": "pines",
+          "label": "Pine Wind"
+        }
+      ]
+    },
+    {
+      "key": "change",
+      "type": "choice",
+      "label": "Change scene",
+      "default": "song",
+      "options": [
+        {
+          "value": "song",
+          "label": "Every song"
+        },
+        {
+          "value": "60",
+          "label": "Every minute"
+        },
+        {
+          "value": "30",
+          "label": "Every 30 seconds"
+        }
+      ]
+    },
+    {
+      "key": "palette",
+      "type": "choice",
+      "label": "Colors",
+      "default": "random",
+      "options": [
+        {
+          "value": "random",
+          "label": "Random"
+        },
+        {
+          "value": "neon",
+          "label": "Neon"
+        },
+        {
+          "value": "aurora",
+          "label": "Aurora"
+        },
+        {
+          "value": "sunset",
+          "label": "Sunset"
+        },
+        {
+          "value": "ice",
+          "label": "Ice"
+        },
+        {
+          "value": "fire",
+          "label": "Fire"
+        },
+        {
+          "value": "acid",
+          "label": "Acid"
+        },
+        {
+          "value": "gold",
+          "label": "Gold"
+        }
+      ]
+    },
+    {
+      "key": "sensitivity",
+      "type": "number",
+      "label": "Sensitivity",
+      "default": 100,
+      "min": 40,
+      "max": 200,
+      "step": 10,
+      "unit": "%"
+    },
+    {
+      "key": "quality",
+      "type": "choice",
+      "label": "Quality",
+      "default": "high",
+      "options": [
+        {
+          "value": "low",
+          "label": "Low"
+        },
+        {
+          "value": "medium",
+          "label": "Medium"
+        },
+        {
+          "value": "high",
+          "label": "High"
+        }
+      ]
+    },
+    {
+      "key": "crt",
+      "type": "choice",
+      "label": "CRT aperture grille",
+      "default": "off",
+      "options": [
+        {
+          "value": "all",
+          "label": "All scenes"
+        },
+        {
+          "value": "off",
+          "label": "Off"
+        }
+      ]
+    },
+    {
+      "key": "lyrics",
+      "type": "bool",
+      "label": "Lyrics captions",
+      "default": true
+    },
+    {
+      "key": "autoHide",
+      "type": "bool",
+      "label": "Hide controls when idle",
+      "default": true
+    }
+  ],
+  "localizations": {
+    "ko": {
+      "name": "네온 타이드 3D",
+      "settings": {
+        "scene": "장면",
+        "change": "장면 바꾸기",
+        "palette": "색상",
+        "sensitivity": "반응 감도",
+        "quality": "화질",
+        "lyrics": "가사 자막",
+        "autoHide": "가만히 있으면 컨트롤 숨기기",
+        "crt": "브라운관 아파처 그릴"
+      },
+      "options": {
+        "scene": {
+          "random": "랜덤",
+          "crystal": "유체 크리스털",
+          "nebula": "입자 성운",
+          "tunnel": "스펙트럼 터널",
+          "terrain": "네온 지형",
+          "fractal": "프랙털",
+          "boombox": "붐박스 함대",
+          "ducks": "오리 퍼레이드",
+          "whale": "고래 항해",
+          "pines": "바람 부는 소나무 숲"
+        },
+        "change": {
+          "song": "곡마다",
+          "60": "1분마다",
+          "30": "30초마다"
+        },
+        "palette": {
+          "random": "랜덤",
+          "neon": "네온",
+          "aurora": "오로라",
+          "sunset": "노을",
+          "ice": "얼음",
+          "fire": "불꽃",
+          "acid": "애시드",
+          "gold": "황금"
+        },
+        "quality": {
+          "low": "낮음",
+          "medium": "보통",
+          "high": "높음"
+        },
+        "crt": {
+          "all": "모든 장면",
+          "off": "끄기"
+        }
+      },
+      "strings": {
+        "Not playing": "재생 중이 아님",
+        "Untitled": "제목 없음",
+        "Next scene": "다음 장면",
+        "Liquid Crystal": "유체 크리스털",
+        "Particle Nebula": "입자 성운",
+        "Spectrum Tunnel": "스펙트럼 터널",
+        "Neon Terrain": "네온 지형",
+        "Fractal": "프랙털",
+        "This Mac cannot draw WebGL 2 graphics.": "이 Mac 에서는 WebGL 2 그래픽을 그릴 수 없습니다.",
+        "Boombox Fleet": "붐박스 함대",
+        "Duck Parade": "오리 퍼레이드",
+        "Whale Voyage": "고래 항해",
+        "Random": "랜덤",
+        "Choose scene": "장면 선택",
+        "Pine Wind": "바람 부는 소나무 숲"
+      }
+    }
+  }
+}

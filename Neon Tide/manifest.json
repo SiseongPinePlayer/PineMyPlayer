@@ -1,0 +1,29 @@
+{
+  "id": "user.neontide",
+  "name": "Neon Tide",
+  "version": "1.0.0",
+  "author": "Siseong Ahn",
+  "api": 2,
+  "entry": "index.html",
+  "window": { "width": 1120, "height": 660, "minWidth": 640, "minHeight": 420, "resizable": true, "titlebar": "transparent" },
+  "permissions": ["playback", "artwork", "audio", "lyrics"],
+  "settings": [
+    { "key": "palette", "type": "choice", "label": "Colors", "default": "neon",
+      "options": [{ "value": "neon", "label": "Neon" }, { "value": "aurora", "label": "Aurora" }, { "value": "sunset", "label": "Sunset" }, { "value": "ice", "label": "Ice" }] },
+    { "key": "sensitivity", "type": "number", "label": "Sensitivity", "default": 100, "min": 40, "max": 200, "step": 10, "unit": "%" },
+    { "key": "density", "type": "choice", "label": "Detail", "default": "high",
+      "options": [{ "value": "low", "label": "Low" }, { "value": "medium", "label": "Medium" }, { "value": "high", "label": "High" }] },
+    { "key": "reflection", "type": "bool", "label": "Water reflection", "default": true },
+    { "key": "lyrics", "type": "bool", "label": "Lyrics captions", "default": true },
+    { "key": "autoHide", "type": "bool", "label": "Hide controls when idle", "default": true }
+  ],
+  "localizations": {
+    "ko": {
+      "name": "네온 타이드",
+      "settings": { "palette": "색상", "sensitivity": "반응 감도", "density": "세밀함", "reflection": "수면 반사", "lyrics": "가사 자막", "autoHide": "가만히 있으면 컨트롤 숨기기" },
+      "options": { "palette": { "neon": "네온", "aurora": "오로라", "sunset": "노을", "ice": "얼음" },
+                   "density": { "low": "낮음", "medium": "보통", "high": "높음" } },
+      "strings": { "Not playing": "재생 중이 아님", "Untitled": "제목 없음" }
+    }
+  }
+}

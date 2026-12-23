@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en" data-mode="auto">
+<head>
+<meta charset="utf-8">
+<title>Reel Deck</title>
+<link rel="stylesheet" href="pine://sdk/pine.css">
+<link rel="stylesheet" href="myplayer.css">
+<script src="pine://sdk/pine.js"></script>
+</head>
+<body data-pine-keys="off">
+
+<div id="titlebar" data-pine-drag></div>
+
+<main id="stage" data-pine-drag>
+  <div id="deckWrap">
+    <!-- 1000×1020 좌표의 덱. 위로 넘치는 큰 릴 두 개, 아래는 은색 판과 월넛 옆판 -->
+    <div id="deck" class="gold" data-pine-drag="off">
+      <div id="floorShadow"></div>
+      <div class="wood" id="woodL"></div>
+      <div class="wood" id="woodR"></div>
+      <div id="face"><div id="faceUpper"></div></div>
+
+      <!-- 고정된 그림: 나사 · 글씨 · 텐션 암 · 헤드 커버 · 캡스턴 · VU 창 · 손잡이 눈금 -->
+      <svg id="art" viewBox="0 0 1000 1020" aria-hidden="true">
+        <defs>
+          <filter id="fBlur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="9"/></filter>
+          <radialGradient id="gChrome" cx=".42" cy=".36" r=".75">
+            <stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="#d7d9dd"/>
+            <stop offset=".7" stop-color="#8d9096"/><stop offset="1" stop-color="#4f5157"/>
+          </radialGradient>
+          <radialGradient id="gDome" cx=".5" cy=".5" r=".5">
+            <stop offset="0" stop-color="#f6f7f8"/><stop offset=".18" stop-color="#9fa2a8"/><stop offset=".3" stop-color="#e9eaed"/>
+            <stop offset=".55" stop-color="#b9bcc1"/><stop offset=".72" stop-color="#f3f4f6"/><stop offset=".86" stop-color="#7d8086"/>
+            <stop offset="1" stop-color="#d9dbdf"/>
+          </radialGradient>
+          <linearGradient id="gShroud" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#f1f2f4"/><stop offset=".35" stop-color="#c9cbcf"/><stop offset=".7" stop-color="#e3e4e7"/><stop offset="1" stop-color="#a5a8ad"/>
+          </linearGradient>
+          <linearGradient id="gRecess" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#5c5f64"/><stop offset="1" stop-color="#8b8e93"/>
+          </linearGradient>
+          <linearGradient id="gCover" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#b6b9be"/><stop offset=".5" stop-color="#9a9da3"/><stop offset="1" stop-color="#83868c"/>
+          </linearGradient>
+          <linearGradient id="gArmHub" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#fafbfc"/><stop offset=".5" stop-color="#c3c5ca"/><stop offset="1" stop-color="#8e9196"/>
+          </linearGradient>
+          <pattern id="pBrush" width="400" height="3" patternUnits="userSpaceOnUse">
+            <rect width="400" height="1" fill="rgba(255,255,255,.25)"/><rect y="2" width="400" height="1" fill="rgba(0,0,0,.05)"/>
+          </pattern>
+        </defs>
+
+        <!-- 릴 그림자(벽 · 판 위) -->
+        <circle id="shL" class="reel-shadow" cx="262" cy="266" r="245" filter="url(#fBlur)"/>
+        <circle id="shR" class="reel-shadow" cx="762" cy="266" r="245" filter="url(#fBlur)"/>
+
+        <g id="screws"></g>
+
+        <!-- 피치 · 카운터 -->
+        <text x="500" y="394" class="lbl" text-anchor="middle">PITCH CONTROL</text>
+        <circle cx="500" cy="414" r="15" fill="#2a2b2e"/>
+        <circle cx="500" cy="414" r="12" fill="url(#gChrome)"/>
+        <line x1="500" y1="404" x2="500" y2="409" stroke="#222" stroke-width="2" transform="rotate(-20 500 414)"/>
+        <text x="482" y="440" class="lbl s" text-anchor="middle">SLOW</text>
+        <text x="518" y="440" class="lbl s" text-anchor="middle">FAST</text>
+        <text x="500" y="466" class="lbl" text-anchor="middle">REAL TIME COUNTER</text>
+        <rect x="440" y="472" width="120" height="40" rx="4" class="bezel"/>
+        <text x="466" y="526" class="lbl s" text-anchor="middle">MIN</text>
+        <text x="505" y="526" class="lbl s" text-anchor="middle">SEC</text>
+        <text x="543" y="526" class="lbl s" text-anchor="middle">RESET</text>
+
+        <text x="205" y="616" class="lbl s" text-anchor="middle">TENSION ARM</text>
+        <text x="795" y="616" class="lbl s" text-anchor="middle">TENSION ARM</text>
+
+        <!-- 아래 판과 나뉘는 홈 -->
+        <line x1="136" y1="661" x2="864" y2="661" class="groove"/>
+        <line x1="136" y1="662.5" x2="864" y2="662.5" class="groove-hi"/>
+
+        <!-- 텐션 암 · 헤드 어셈블리 -->
+        <path class="shroud" d="M205 506 L795 506 A46 46 0 0 1 826 588 C730 612 596 642 542 702 A46 46 0 0 1 458 702 C404 642 270 612 174 588 A46 46 0 0 1 205 506 Z"/>
+        <path class="shroud-edge" d="M205 506 L795 506 A46 46 0 0 1 826 588 C730 612 596 642 542 702 A46 46 0 0 1 458 702 C404 642 270 612 174 588 A46 46 0 0 1 205 506 Z"/>
+        <path class="recess" d="M252 526 L748 526 C736 560 640 598 566 680 L434 680 C360 598 264 560 252 526 Z"/>
+        <g class="armhub">
+          <circle cx="205" cy="552" r="46" fill="url(#gArmHub)"/>
+          <circle cx="205" cy="552" r="34" class="ring"/>
+          <circle cx="205" cy="552" r="7" fill="url(#gChrome)"/>
+          <circle cx="795" cy="552" r="46" fill="url(#gArmHub)"/>
+          <circle cx="795" cy="552" r="34" class="ring"/>
+          <circle cx="795" cy="552" r="7" fill="url(#gChrome)"/>
+        </g>
+        <!-- 가이드 롤러 -->
+        <circle cx="165" cy="520" r="15" fill="#2c2d31"/>
+        <circle cx="165" cy="520" r="12" fill="url(#gChrome)"/>
+        <circle cx="165" cy="520" r="3" fill="#333"/>
+        <circle cx="835" cy="520" r="15" fill="#2c2d31"/>
+        <circle cx="835" cy="520" r="12" fill="url(#gChrome)"/>
+        <circle cx="835" cy="520" r="3" fill="#333"/>
+        <!-- 헤드 커버 -->
+        <path class="cover" d="M330 528 L670 528 L650 652 L350 652 Z"/>
+        <path class="cover-hi" d="M346 540 L654 540 L640 640 L360 640 Z"/>
+        <circle cx="342" cy="540" r="3.2" class="screw-s"/><circle cx="658" cy="540" r="3.2" class="screw-s"/>
+        <!-- 캡스턴 / 핀치 롤러 -->
+        <circle cx="500" cy="727" r="36" fill="#1b1b1d"/>
+        <circle cx="500" cy="727" r="28" fill="url(#gDome)"/>
+        <circle cx="500" cy="727" r="4" fill="#55575c"/>
+
+        <!-- 아래 판 글씨 -->
+        <text x="172" y="704" class="lbl" text-anchor="middle">POWER</text>
+        <text x="228" y="704" class="lbl" text-anchor="middle">REPEAT</text>
+        <text x="284" y="704" class="lbl" text-anchor="middle">REEL SIZE</text>
+        <text x="342" y="704" class="lbl" text-anchor="middle">MUTE</text>
+        <text x="168" y="780" class="lbl big">4-TRACK STEREO TAPE DECK</text>
+        <rect x="164" y="786" width="318" height="94" rx="5" class="bezel"/>
+        <line x1="323" y1="792" x2="323" y2="874" stroke="#000" stroke-width="2"/>
+
+        <text x="702" y="706" class="lbl s" text-anchor="middle">PREV</text>
+        <text x="741" y="706" class="lbl s" text-anchor="middle">PAUSE</text>
+        <text x="780" y="706" class="lbl s" text-anchor="middle">NEXT</text>
+        <text x="819" y="706" class="lbl s" text-anchor="middle">PLAY</text>
+        <path d="M684 696 L684 690 L837 690 L837 696" class="bracket"/>
+        <text x="760" y="686" class="lbl s" text-anchor="middle">TRANSPORT · AUTO STOP</text>
+
+        <text x="611" y="800" class="lbl" text-anchor="middle">VOLUME</text>
+        <text x="776" y="800" class="lbl" text-anchor="middle">EQUALIZER</text>
+        <g id="volScale"></g>
+        <g id="eqScale"></g>
+
+        <text x="188" y="912" class="lbl" text-anchor="middle">PHONES</text>
+        <circle cx="188" cy="934" r="10" fill="#1b1b1d"/><circle cx="188" cy="934" r="8" fill="url(#gChrome)"/><circle cx="188" cy="934" r="3.6" fill="#0b0b0c"/>
+        <text x="248" y="912" class="lbl" text-anchor="middle">OUTPUT</text>
+        <circle cx="248" cy="936" r="13" fill="#222"/><circle cx="248" cy="936" r="11" fill="url(#gChrome)"/>
+        <line x1="248" y1="926" x2="248" y2="931" stroke="#222" stroke-width="2" transform="rotate(40 248 936)"/>
+        <text x="312" y="912" class="lbl" text-anchor="middle">SHUFFLE</text>
+        <text x="368" y="912" class="lbl" text-anchor="middle">TIMER</text>
+        <text x="424" y="912" class="lbl" text-anchor="middle">SPEED</text>
+        <text x="466" y="912" class="lbl" text-anchor="middle">EQ</text>
+        <text x="526" y="908" class="lbl" text-anchor="middle">REC MODE</text>
+        <circle cx="508" cy="916" r="2.6" class="led-off"/><circle cx="544" cy="916" r="2.6" class="led-off"/>
+        <text x="694" y="912" class="lbl" text-anchor="middle">MIC</text>
+        <circle cx="675" cy="934" r="10" fill="#1b1b1d"/><circle cx="675" cy="934" r="8" fill="url(#gChrome)"/><circle cx="675" cy="934" r="3.6" fill="#0b0b0c"/>
+        <circle cx="713" cy="934" r="10" fill="#1b1b1d"/><circle cx="713" cy="934" r="8" fill="url(#gChrome)"/><circle cx="713" cy="934" r="3.6" fill="#0b0b0c"/>
+        <text x="675" y="958" class="lbl s" text-anchor="middle">LEFT</text>
+        <text x="713" y="958" class="lbl s" text-anchor="middle">RIGHT</text>
+        <text x="828" y="976" class="lbl brand" text-anchor="end">PINE · RT-1050</text>
+      </svg>
+
+      <!-- 움직이는 그림: 테이프 · 릴 -->
+      <svg id="dyn" viewBox="0 0 1000 1020">
+        <defs id="dynDefs">
+          <radialGradient id="gReel" cx=".5" cy=".5" r=".5">
+            <stop offset="0" class="rs1"/><stop offset=".55" class="rs2"/><stop offset=".92" class="rs3"/><stop offset="1" class="rs4"/>
+          </radialGradient>
+          <radialGradient id="gReelRings" cx=".5" cy=".5" r=".012" spreadMethod="repeat">
+            <stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".5" stop-color="#000" stop-opacity=".05"/><stop offset="1" stop-color="#fff" stop-opacity=".22"/>
+          </radialGradient>
+          <linearGradient id="gReelLight" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/>
+            <stop offset=".75" stop-color="#000" stop-opacity=".05"/><stop offset="1" stop-color="#000" stop-opacity=".18"/>
+          </linearGradient>
+          <radialGradient id="gPack" cx=".5" cy=".5" r=".5">
+            <stop offset="0" stop-color="#2b1d13"/><stop offset=".9" stop-color="#4a3424"/><stop offset="1" stop-color="#2a1c12"/>
+          </radialGradient>
+          <radialGradient id="gPackRings" cx=".5" cy=".5" r=".006" spreadMethod="repeat">
+            <stop offset="0" stop-color="#fff" stop-opacity=".06"/><stop offset="1" stop-color="#000" stop-opacity=".08"/>
+          </radialGradient>
+          <radialGradient id="gHubRing" cx=".5" cy=".42" r=".6">
+            <stop offset="0" stop-color="#3a3a3d"/><stop offset=".85" stop-color="#0e0e10"/><stop offset="1" stop-color="#2a2a2d"/>
+          </radialGradient>
+          <radialGradient id="gHubChrome" cx=".5" cy=".5" r=".5">
+            <stop offset="0" stop-color="#1a1a1c"/><stop offset=".42" stop-color="#2e2f33"/><stop offset=".47" stop-color="#cfd1d5"/>
+            <stop offset=".58" stop-color="#7c7f85"/><stop offset=".74" stop-color="#f2f3f5"/><stop offset=".86" stop-color="#a9acb1"/>
+            <stop offset=".94" stop-color="#5d6065"/><stop offset="1" stop-color="#d8dadd"/>
+          </radialGradient>
+          <radialGradient id="gHubLight" cx=".3" cy=".25" r=".8">
+            <stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".25"/>
+          </radialGradient>
+          <linearGradient id="gPhotoGloss" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".12"/>
+          </linearGradient>
+          <radialGradient id="gScrew" cx=".4" cy=".35" r=".7">
+            <stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#7d8086"/>
+          </radialGradient>
+        </defs>
+        <path id="tapeL" class="tape" d=""/>
+        <path id="tapeR" class="tape" d=""/>
+        <g id="reelL" class="reel" transform="translate(250 250)"></g>
+        <g id="reelR" class="reel" transform="translate(750 250)"></g>
+      </svg>
+
+      <!-- 카운터 · 라벨 -->
+      <div id="counter" title="Position">
+        <span class="dg"><i></i></span><span class="dg"><i></i></span><span class="sep"></span><span class="dg"><i></i></span><span class="dg"><i></i></span>
+      </div>
+      <button id="resetBtn" class="minibtn" title="Back to the start"></button>
+      <div id="tapeLabel">
+        <div id="lTitle" class="ellipsis" data-pine-i18n>No tape loaded</div>
+        <div id="lArtist" class="ellipsis"></div>
+      </div>
+
+      <!-- 토글 스위치 -->
+      <button class="toggle" id="powerSw" style="left:160px;top:712px" title="Power"><span class="slot"><i></i></span><em>ON · OFF</em></button>
+      <button class="toggle" id="repeatSw" style="left:216px;top:712px" title="Repeat"><span class="slot"><i></i></span><em id="repeatMode">OFF</em></button>
+      <button class="toggle" id="reelSw" style="left:272px;top:712px" title="Reel size"><span class="slot"><i></i></span><em id="reelMode">10½</em></button>
+      <button id="muteBtn" title="Mute"><span></span><em>ON · OFF</em></button>
+
+      <div class="toggle decor" style="left:356px;top:918px"><span class="slot"><i></i></span><em>OFF · REC</em></div>
+      <button class="toggle" id="shuffleSw" style="left:300px;top:918px" title="Shuffle"><span class="slot"><i></i></span><em id="shufMode">OFF</em></button>
+      <button class="toggle" id="speedSw" style="left:412px;top:918px" title="Tape speed"><span class="slot"><i></i></span><em id="speedMode">7½</em></button>
+      <button id="eqWinBtn" class="minibtn sq" style="left:456px;top:924px" title="Open equalizer"></button>
+      <div class="toggle decor small" style="left:496px;top:922px"><span class="slot"><i></i></span><em>L</em></div>
+      <div class="toggle decor small" style="left:532px;top:922px"><span class="slot"><i></i></span><em>R</em></div>
+
+      <!-- VU -->
+      <div class="vu-meter" id="vuL" data-ch="L"></div>
+      <div class="vu-meter" id="vuR" data-ch="R"></div>
+
+      <!-- 키 -->
+      <div id="keys">
+        <button class="key" id="kPrev" title="Previous"><svg viewBox="0 0 24 24"><path d="M6 5h2.5v14H6zM19 5 9 12l10 7z"/></svg></button>
+        <button class="key" id="kPause" title="Pause"><svg viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button>
+        <button class="key" id="kNext" title="Next"><svg viewBox="0 0 24 24"><path d="M15.5 5H18v14h-2.5zM5 5l10 7-10 7z"/></svg></button>
+        <button class="key" id="kPlay" title="Play"><svg viewBox="0 0 24 24"><path d="M7 5v14l12-7z"/></svg></button>
+        <button class="key" id="kRew" title="Rewind"><svg viewBox="0 0 24 24"><path d="M12 6 3 12l9 6zM21 6l-9 6 9 6z"/></svg></button>
+        <button class="key wide" id="kStop" title="Stop"><svg viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/></svg></button>
+        <button class="key" id="kFf" title="Fast forward"><svg viewBox="0 0 24 24"><path d="M12 6l9 6-9 6zM3 6l9 6-9 6z"/></svg></button>
+      </div>
+
+      <!-- 큰 손잡이 -->
+      <div class="bigknob" id="volKnob" role="slider" tabindex="0" title="Volume" aria-label="Volume"><div class="cap"><i></i></div></div>
+      <div class="bigknob" id="eqKnob" role="slider" tabindex="0" title="Equalizer preset" aria-label="Equalizer preset"><div class="cap"><i></i></div></div>
+      <div class="plate" id="volPlate">--</div>
+      <div class="plate" id="eqPlate">--</div>
+    </div>
+  </div>
+</main>
+
+<aside id="panel">
+  <section id="now">
+    <div id="sleeve"><img id="sleeveArt" alt="" hidden><div class="sleeve-blank"></div></div>
+    <div id="meta">
+      <div id="tTitle" class="ellipsis" data-pine-i18n>Not playing</div>
+      <div id="tArtist" class="ellipsis"></div>
+      <div id="tAlbum" class="ellipsis"></div>
+      <div id="tFormat"></div>
+    </div>
+  </section>
+  <section id="seekRow">
+    <div id="seek" class="slider" role="slider" aria-label="Position" tabindex="0"><div class="fill"></div><div class="knob"></div></div>
+    <div class="times"><span id="tPos">0:00</span><span id="tRem"></span></div>
+  </section>
+  <nav id="tabs">
+    <button data-tab="tracks" class="on" data-pine-i18n>Tracks</button>
+    <button data-tab="library" data-pine-i18n>Library</button>
+  </nav>
+  <section id="pane-tracks" class="pane">
+    <div class="list-head"><pine-list-info></pine-list-info><pine-search for="tracks"></pine-search></div>
+    <pine-tracklist id="tracks" columns="index title artist time"></pine-tracklist>
+  </section>
+  <section id="pane-library" class="pane" hidden>
+    <div class="lib-scroll">
+      <pine-library groups="smart artists albums genres" collapsed="artists albums genres"></pine-library>
+      <div class="group-title" data-pine-i18n>Playlists</div>
+      <pine-playlists art-size="64"></pine-playlists>
+    </div>
+  </section>
+</aside>
+
+<script src="reeldeck.js"></script>
+</body>
+</html>

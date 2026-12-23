@@ -1,0 +1,11 @@
+{
+  "id": "user.sunset",
+  "name": "Sunset",
+  "version": "1.0.0",
+  "author": "Siseong Ahn",
+  "api": 2,
+  "entry": "index.html",
+  "window": { "width": 340, "height": 540, "minWidth": 280, "minHeight": 440, "resizable": true, "titlebar": "transparent" },
+  "permissions": ["playback", "artwork", "audio"],
+  "localizations": { "ko": { "name": "노을" }, "ja": { "name": "夕焼け" } }
+}

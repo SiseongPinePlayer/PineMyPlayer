@@ -1,0 +1,61 @@
+{
+  "id": "user.christmascard",
+  "name": "Christmas Card",
+  "version": "1.0.0",
+  "author": "Siseong Ahn",
+  "api": 2,
+  "entry": "index.html",
+  "window": {
+    "width": 1280,
+    "height": 800,
+    "minWidth": 960,
+    "minHeight": 600,
+    "resizable": true,
+    "titlebar": "transparent"
+  },
+  "permissions": ["playback", "library", "artwork", "audio"],
+  "settings": [
+    {
+      "key": "palette",
+      "type": "choice",
+      "label": "Card colors",
+      "default": "sage",
+      "options": [
+        { "value": "sage", "label": "Sage & coral" },
+        { "value": "evergreen", "label": "Evergreen" }
+      ]
+    },
+    {
+      "key": "snow",
+      "type": "choice",
+      "label": "Snowfall",
+      "default": "normal",
+      "options": [
+        { "value": "light", "label": "Light" },
+        { "value": "normal", "label": "Normal" },
+        { "value": "heavy", "label": "Heavy" }
+      ]
+    }
+  ],
+  "localizations": {
+    "ko": {
+      "name": "크리스마스 카드",
+      "settings": { "palette": "카드 색", "snow": "눈의 양" },
+      "options": {
+        "palette": { "sage": "세이지 · 코랄", "evergreen": "에버그린" },
+        "snow": { "light": "조금", "normal": "보통", "heavy": "펑펑" }
+      },
+      "strings": {
+        "Shuffle": "셔플",
+        "Previous": "이전",
+        "Play / Pause": "재생 / 일시정지",
+        "Next": "다음",
+        "Repeat": "반복",
+        "Volume": "볼륨",
+        "Position": "재생 위치",
+        "Playlist": "재생목록",
+        "Untitled": "제목 없음"
+      }
+    }
+  }
+}

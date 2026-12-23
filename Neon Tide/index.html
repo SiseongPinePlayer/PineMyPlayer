@@ -1,0 +1,29 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="pine://sdk/pine.css">
+<link rel="stylesheet" href="neontide.css">
+<script src="pine://sdk/pine.js"></script>
+</head>
+<body>
+  <canvas id="scene"></canvas>
+  <div id="titlebar" data-pine-drag></div>
+
+  <header id="info" class="ui">
+    <div id="title"></div>
+    <div id="artist"></div>
+  </header>
+
+  <pine-caption id="caption" next="off" karaoke="off"></pine-caption>
+
+  <footer id="dock" class="ui" data-pine-bottom-bar>
+    <div id="art"><img id="artImg" alt="" hidden></div>
+    <div id="mid">
+      <pine-seek></pine-seek>
+      <div id="row">
+        <pine-transport buttons="shuffle prev play next repeat"></pine-transport>
+        <pine-volume></pine-volume>
+      </div>
+    </div>
+  </footer>
+  <script src="neontide.js"></script>
+</body></html>

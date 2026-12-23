@@ -1,0 +1,233 @@
+{
+  "id": "user.standard-stamp",
+  "name": "Standard Stamp",
+  "version": "1.0.0",
+  "author": "Siseong Ahn",
+  "api": 2,
+  "base": "default",
+  "entry": "index.html",
+  "window": {
+    "width": 1040,
+    "height": 660,
+    "minWidth": 760,
+    "minHeight": 440,
+    "resizable": true,
+    "titlebar": "standard"
+  },
+  "permissions": [
+    "playback",
+    "library",
+    "artwork",
+    "library.paths",
+    "audio",
+    "lyrics"
+  ],
+  "settings": [
+    {
+      "key": "rowHeight",
+      "type": "choice",
+      "label": "Row height",
+      "default": "26px",
+      "cssVar": "--pine-row-height",
+      "options": [
+        {
+          "value": "22px",
+          "label": "Compact"
+        },
+        {
+          "value": "26px",
+          "label": "Normal"
+        },
+        {
+          "value": "32px",
+          "label": "Large"
+        }
+      ]
+    },
+    {
+      "key": "accent",
+      "type": "color",
+      "label": "Accent color",
+      "default": null,
+      "cssVar": "--pine-accent"
+    },
+    {
+      "key": "artSize",
+      "type": "number",
+      "label": "Artwork size",
+      "default": 64,
+      "min": 40,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "cssVar": "--pine-art-size"
+    },
+    {
+      "key": "lyrics",
+      "type": "bool",
+      "label": "Show lyrics",
+      "default": false,
+      "cssVar": "--show-lyrics"
+    },
+    {
+      "key": "captions",
+      "type": "bool",
+      "label": "Lyrics captions",
+      "default": true,
+      "cssVar": "--show-captions"
+    },
+    {
+      "key": "spectrum",
+      "type": "bool",
+      "label": "Spectrum",
+      "default": true,
+      "cssVar": "--show-spectrum"
+    }
+  ],
+  "localizations": {
+    "ko": {
+      "name": "스탠다드 우표",
+      "settings": {
+        "rowHeight": "줄 높이",
+        "accent": "강조색",
+        "artSize": "앨범아트 크기",
+        "lyrics": "가사 보기",
+        "captions": "가사 자막",
+        "spectrum": "스펙트럼"
+      },
+      "options": {
+        "rowHeight": {
+          "22px": "촘촘하게",
+          "26px": "보통",
+          "32px": "크게"
+        }
+      }
+    },
+    "ja": {
+      "name": "スタンダード 切手",
+      "settings": {
+        "rowHeight": "行の高さ",
+        "accent": "アクセントカラー",
+        "artSize": "アートワークのサイズ",
+        "lyrics": "歌詞を表示",
+        "captions": "歌詞の字幕",
+        "spectrum": "スペクトラム"
+      },
+      "options": {
+        "rowHeight": {
+          "22px": "コンパクト",
+          "26px": "標準",
+          "32px": "大"
+        }
+      }
+    },
+    "de": {
+      "name": "Standard Stamp",
+      "settings": {
+        "rowHeight": "Zeilenhöhe",
+        "accent": "Akzentfarbe",
+        "artSize": "Covergröße",
+        "lyrics": "Liedtext anzeigen",
+        "captions": "Liedtext-Untertitel",
+        "spectrum": "Spektrum"
+      },
+      "options": {
+        "rowHeight": {
+          "22px": "Kompakt",
+          "26px": "Normal",
+          "32px": "Groß"
+        }
+      }
+    },
+    "fr": {
+      "name": "Standard Stamp",
+      "settings": {
+        "rowHeight": "Hauteur des lignes",
+        "accent": "Couleur d’accent",
+        "artSize": "Taille des pochettes",
+        "lyrics": "Afficher les paroles",
+        "captions": "Sous-titres des paroles",
+        "spectrum": "Spectre"
+      },
+      "options": {
+        "rowHeight": {
+          "22px": "Compacte",
+          "26px": "Normale",
+          "32px": "Grande"
+        }
+      }
+    },
+    "es": {
+      "name": "Estándar Stamp",
+      "settings": {
+        "rowHeight": "Altura de fila",
+        "accent": "Color de acento",
+        "artSize": "Tamaño de carátula",
+        "lyrics": "Mostrar letra",
+        "captions": "Subtítulos de la letra",
+        "spectrum": "Espectro"
+      },
+      "options": {
+        "rowHeight": {
+          "22px": "Compacta",
+          "26px": "Normal",
+          "32px": "Grande"
+        }
+      }
+    },
+    "zh-Hans": {
+      "name": "标准 Stamp",
+      "settings": {
+        "rowHeight": "行高",
+        "accent": "强调色",
+        "artSize": "封面大小",
+        "lyrics": "显示歌词",
+        "captions": "歌词字幕",
+        "spectrum": "频谱"
+      },
+      "options": {
+        "rowHeight": {
+          "22px": "紧凑",
+          "26px": "标准",
+          "32px": "大"
+        }
+      }
+    },
+    "zh-Hant": {
+      "name": "標準 Stamp",
+      "settings": {
+        "rowHeight": "行高",
+        "accent": "強調色",
+        "artSize": "封面大小",
+        "lyrics": "顯示歌詞",
+        "captions": "歌詞字幕",
+        "spectrum": "頻譜"
+      },
+      "options": {
+        "rowHeight": {
+          "22px": "緊湊",
+          "26px": "標準",
+          "32px": "大"
+        }
+      }
+    },
+    "ru": {
+      "name": "Стандарт Stamp",
+      "settings": {
+        "rowHeight": "Высота строк",
+        "accent": "Акцентный цвет",
+        "artSize": "Размер обложки",
+        "lyrics": "Показывать текст",
+        "captions": "Субтитры текста",
+        "spectrum": "Спектр"
+      },
+      "options": {
+        "rowHeight": {
+          "22px": "Компактно",
+          "26px": "Обычно",
+          "32px": "Крупно"
+        }
+      }
+    }
+  }
+}

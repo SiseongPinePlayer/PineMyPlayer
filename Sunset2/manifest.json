@@ -1,0 +1,30 @@
+{
+  "id": "user.sunset2",
+  "name": "Sunset2",
+  "version": "1.0.0",
+  "author": "Siseong Ahn",
+  "api": 2,
+  "entry": "index.html",
+  "window": {
+    "width": 360,
+    "height": 570,
+    "minWidth": 320,
+    "minHeight": 520,
+    "resizable": true,
+    "titlebar": "transparent"
+  },
+  "permissions": [
+    "playback",
+    "artwork",
+    "audio"
+  ],
+  "localizations": {
+    "ko": {
+      "strings": {
+        "Album artwork": "앨범 아트",
+        "Playback controls": "재생 컨트롤",
+        "Audio spectrum": "오디오 스펙트럼"
+      }
+    }
+  }
+}

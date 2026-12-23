@@ -1,0 +1,37 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="pine://sdk/pine.css">
+<link rel="stylesheet" href="marblemuse.css">
+<script src="pine://sdk/pine.js"></script>
+</head>
+<body>
+  <canvas id="scene"></canvas>
+  <div id="titlebar" data-pine-drag></div>
+
+  <header id="info" class="ui">
+    <div id="title"></div>
+    <div id="artist"></div>
+  </header>
+  <div id="sceneName"></div>
+  <div id="nogl" hidden data-pine-i18n>This Mac cannot draw WebGL 2 graphics.</div>
+
+  <pine-caption id="caption" next="off" karaoke="off"></pine-caption>
+
+  <footer id="dock" class="ui" data-pine-bottom-bar>
+    <div id="art"><img id="artImg" alt="" hidden></div>
+    <div id="mid">
+      <pine-seek></pine-seek>
+      <div id="row">
+        <pine-transport buttons="shuffle prev play next repeat"></pine-transport>
+        <div id="right">
+          <button id="nextScene" class="pine-btn" title="New colors" aria-label="New colors">
+            <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M12 2l2.2 6.6L21 9l-5.4 4.1L17.5 20 12 16l-5.5 4 1.9-6.9L3 9l6.8-.4z"/></svg>
+          </button>
+          <pine-volume></pine-volume>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="bust-data.js"></script>
+  <script src="marblemuse.js"></script>
+</body></html>

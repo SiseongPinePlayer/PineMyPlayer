@@ -1,0 +1,16 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="pine://sdk/pine.css">
+<link rel="stylesheet" href="myplayer.css">
+<script src="pine://sdk/pine.js"></script>
+</head><body>
+  <div id="titlebar" data-pine-drag></div>
+  <div class="sun" aria-hidden="true"></div>
+  <main data-pine-drag>
+    <div id="artBox"><pine-artwork id="art"></pine-artwork></div>
+    <pine-now-playing fields="title subtitle"></pine-now-playing>
+    <pine-transport buttons="prev play next"></pine-transport>
+  </main>
+  <div id="spectrum" aria-hidden="true"></div>
+  <script src="sunset.js"></script>
+</body></html>

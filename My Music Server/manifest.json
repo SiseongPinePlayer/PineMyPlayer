@@ -1,0 +1,299 @@
+{
+  "api" : 2,
+  "author" : "Siseong Ahn",
+  "entry" : "index.html",
+  "id" : "user.mymusicserver",
+  "localizations" : {
+    "de" : {
+      "options" : {
+        "analyzer" : {
+          "bars" : "Balken",
+          "curve" : "Kurve",
+          "led" : "LED-Segmente"
+        }
+      },
+      "settings" : {
+        "accent" : "Akzentfarbe",
+        "analyzer" : "Analyzer-Stil",
+        "peaks" : "Peak-Hold"
+      },
+      "strings" : {
+        "{n} songs" : "{n} Titel",
+        "Analyzer" : "Analyzer",
+        "Left" : "Links",
+        "Music" : "Musik",
+        "Next" : "Weiter",
+        "Not playing" : "Keine Wiedergabe",
+        "Nothing up next" : "Nichts als Nächstes",
+        "Playlists" : "Playlists",
+        "Power" : "Ein/Aus",
+        "Right" : "Rechts",
+        "Search" : "Suchen",
+        "Shuffle" : "Zufall",
+        "Untitled" : "Ohne Titel",
+        "Up Next" : "Als Nächstes"
+      }
+    },
+    "es" : {
+      "options" : {
+        "analyzer" : {
+          "bars" : "Barras sólidas",
+          "curve" : "Curva",
+          "led" : "Segmentos LED"
+        }
+      },
+      "settings" : {
+        "accent" : "Color de acento",
+        "analyzer" : "Estilo del analizador",
+        "peaks" : "Retención de picos"
+      },
+      "strings" : {
+        "{n} songs" : "{n} canciones",
+        "Analyzer" : "Analizador",
+        "Left" : "Izquierda",
+        "Music" : "Música",
+        "Next" : "Siguiente",
+        "Not playing" : "Sin reproducción",
+        "Nothing up next" : "No hay nada a continuación",
+        "Playlists" : "Listas",
+        "Power" : "Encendido",
+        "Right" : "Derecha",
+        "Search" : "Buscar",
+        "Shuffle" : "Aleatorio",
+        "Untitled" : "Sin título",
+        "Up Next" : "A continuación"
+      }
+    },
+    "fr" : {
+      "options" : {
+        "analyzer" : {
+          "bars" : "Barres pleines",
+          "curve" : "Courbe",
+          "led" : "Segments LED"
+        }
+      },
+      "settings" : {
+        "accent" : "Couleur d’accent",
+        "analyzer" : "Style de l’analyseur",
+        "peaks" : "Maintien des crêtes"
+      },
+      "strings" : {
+        "{n} songs" : "{n} morceaux",
+        "Analyzer" : "Analyseur",
+        "Left" : "Gauche",
+        "Music" : "Musique",
+        "Next" : "Suivant",
+        "Not playing" : "Aucune lecture",
+        "Nothing up next" : "Rien à suivre",
+        "Playlists" : "Listes de lecture",
+        "Power" : "Alimentation",
+        "Right" : "Droite",
+        "Search" : "Rechercher",
+        "Shuffle" : "Aléatoire",
+        "Untitled" : "Sans titre",
+        "Up Next" : "À suivre"
+      }
+    },
+    "ja" : {
+      "options" : {
+        "analyzer" : {
+          "bars" : "バー",
+          "curve" : "カーブ",
+          "led" : "LEDセグメント"
+        }
+      },
+      "settings" : {
+        "accent" : "アクセントカラー",
+        "analyzer" : "アナライザーの表示",
+        "peaks" : "ピークホールド"
+      },
+      "strings" : {
+        "{n} songs" : "{n}曲",
+        "Analyzer" : "アナライザー",
+        "Left" : "左",
+        "Music" : "ミュージック",
+        "Next" : "次へ",
+        "Not playing" : "再生していません",
+        "Nothing up next" : "次の曲はありません",
+        "Playlists" : "プレイリスト",
+        "Power" : "電源",
+        "Right" : "右",
+        "Search" : "検索",
+        "Shuffle" : "シャッフル",
+        "Untitled" : "タイトルなし",
+        "Up Next" : "次に再生"
+      }
+    },
+    "ko" : {
+      "options" : {
+        "analyzer" : {
+          "bars" : "막대",
+          "curve" : "곡선",
+          "led" : "LED 세그먼트"
+        }
+      },
+      "settings" : {
+        "accent" : "강조색",
+        "analyzer" : "애널라이저 모양",
+        "peaks" : "피크 홀드"
+      },
+      "strings" : {
+        "{n} songs" : "{n}곡",
+        "Analyzer" : "애널라이저",
+        "Left" : "왼쪽",
+        "Music" : "음악 목록",
+        "Next" : "다음",
+        "Not playing" : "재생 중 아님",
+        "Nothing up next" : "다음 곡 없음",
+        "Playlists" : "플레이리스트",
+        "Power" : "전원",
+        "Right" : "오른쪽",
+        "Search" : "검색",
+        "Shuffle" : "셔플",
+        "Untitled" : "제목 없음",
+        "Up Next" : "업커밍"
+      }
+    },
+    "ru" : {
+      "options" : {
+        "analyzer" : {
+          "bars" : "Сплошные полосы",
+          "curve" : "Кривая",
+          "led" : "LED-сегменты"
+        }
+      },
+      "settings" : {
+        "accent" : "Цвет акцента",
+        "analyzer" : "Вид анализатора",
+        "peaks" : "Удержание пиков"
+      },
+      "strings" : {
+        "{n} songs" : "Треков: {n}",
+        "Analyzer" : "Анализатор",
+        "Left" : "Левый",
+        "Music" : "Музыка",
+        "Next" : "Далее",
+        "Not playing" : "Ничего не играет",
+        "Nothing up next" : "Дальше ничего нет",
+        "Playlists" : "Плейлисты",
+        "Power" : "Питание",
+        "Right" : "Правый",
+        "Search" : "Поиск",
+        "Shuffle" : "Перемешать",
+        "Untitled" : "Без названия",
+        "Up Next" : "Далее"
+      }
+    },
+    "zh-Hans" : {
+      "options" : {
+        "analyzer" : {
+          "bars" : "实心条",
+          "curve" : "曲线",
+          "led" : "LED 段"
+        }
+      },
+      "settings" : {
+        "accent" : "强调色",
+        "analyzer" : "分析器样式",
+        "peaks" : "峰值保持"
+      },
+      "strings" : {
+        "{n} songs" : "{n} 首",
+        "Analyzer" : "分析器",
+        "Left" : "左",
+        "Music" : "音乐",
+        "Next" : "下一首",
+        "Not playing" : "未在播放",
+        "Nothing up next" : "接下来没有歌曲",
+        "Playlists" : "播放列表",
+        "Power" : "电源",
+        "Right" : "右",
+        "Search" : "搜索",
+        "Shuffle" : "随机",
+        "Untitled" : "无标题",
+        "Up Next" : "接下来播放"
+      }
+    },
+    "zh-Hant" : {
+      "options" : {
+        "analyzer" : {
+          "bars" : "實心條",
+          "curve" : "曲線",
+          "led" : "LED 段"
+        }
+      },
+      "settings" : {
+        "accent" : "強調色",
+        "analyzer" : "分析器樣式",
+        "peaks" : "峰值保持"
+      },
+      "strings" : {
+        "{n} songs" : "{n} 首",
+        "Analyzer" : "分析器",
+        "Left" : "左",
+        "Music" : "音樂",
+        "Next" : "下一首",
+        "Not playing" : "未在播放",
+        "Nothing up next" : "接下來沒有歌曲",
+        "Playlists" : "播放列表",
+        "Power" : "電源",
+        "Right" : "右",
+        "Search" : "搜尋",
+        "Shuffle" : "隨機",
+        "Untitled" : "無標題",
+        "Up Next" : "接下來播放"
+      }
+    }
+  },
+  "name" : "My Music Server",
+  "permissions" : [
+    "playback",
+    "library",
+    "artwork",
+    "audio"
+  ],
+  "settings" : [
+    {
+      "cssVar" : "--pine-accent",
+      "default" : "#f5a524",
+      "key" : "accent",
+      "label" : "Accent color",
+      "type" : "color"
+    },
+    {
+      "default" : "led",
+      "key" : "analyzer",
+      "label" : "Analyzer style",
+      "options" : [
+        {
+          "label" : "LED segments",
+          "value" : "led"
+        },
+        {
+          "label" : "Solid bars",
+          "value" : "bars"
+        },
+        {
+          "label" : "Curve",
+          "value" : "curve"
+        }
+      ],
+      "type" : "choice"
+    },
+    {
+      "default" : true,
+      "key" : "peaks",
+      "label" : "Peak hold",
+      "type" : "bool"
+    }
+  ],
+  "version" : "1.0.0",
+  "window" : {
+    "height" : 820,
+    "minHeight" : 640,
+    "minWidth" : 920,
+    "resizable" : true,
+    "titlebar" : "transparent",
+    "width" : 1180
+  }
+}

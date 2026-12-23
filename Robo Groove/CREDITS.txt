@@ -1,0 +1,9 @@
+Robo Groove — 3D asset credits
+
+RobotExpressive (the dancing robot, its animations and facial expressions)
+  Author:        Tomás Laulhé (patreon.com/quaternius)
+  Modifications: Don McCurdy — facial expression morph targets, FBX2GLTF conversion, material cleanup
+  Source:        three.js examples — examples/models/gltf/RobotExpressive (github.com/mrdoob/three.js)
+  License:       CC0 1.0 Universal (public domain) — creativecommons.org/publicdomain/zero/1.0/
+  The author asks: before using this model in a project, consider supporting the creator's Patreon.
+  Packed as base64 into robot-data.js; colours are re-tinted in the player.

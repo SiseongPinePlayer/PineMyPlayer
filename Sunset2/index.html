@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sunset2</title>
+<link rel="stylesheet" href="pine://sdk/pine.css">
+<link rel="stylesheet" href="myplayer.css">
+<link rel="stylesheet" href="theme.css">
+<script src="pine://sdk/pine.js"></script>
+</head>
+<body>
+<div id="titlebar" data-pine-drag></div>
+<main class="player">
+  <header class="brand" data-pine-drag><span class="sun-mark" aria-hidden="true"></span>SUNSET <span class="edition">02</span></header>
+  <section class="cover" aria-label="Album artwork">
+    <div class="cover-placeholder" aria-hidden="true"><div class="sun"></div><div class="horizon"></div><span>THE GOLDEN HOUR</span></div>
+    <pine-artwork></pine-artwork>
+  </section>
+  <pine-now-playing fields="title artist"></pine-now-playing>
+  <section class="controls" aria-label="Playback controls">
+    <pine-seek></pine-seek>
+    <pine-transport buttons="prev play next"></pine-transport>
+  </section>
+  <footer aria-label="Audio spectrum">
+    <pine-spectrum hz="30"></pine-spectrum>
+    <div class="spectrum-baseline" aria-hidden="true"></div>
+  </footer>
+</main>
+</body>
+</html>

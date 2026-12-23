@@ -1,0 +1,22 @@
+/* Standard Stamp — Standard 그대로, 지금 곡 앨범아트만 우표처럼 가장자리에 요철(구멍)을 낸다.
+   --stamp-r 구멍 반지름 · --stamp-p 구멍 간격(round 로 변마다 정수 개가 되게 맞춰 모서리에 구멍이 온다)
+   --stamp-pad 그림 둘레 흰 종이 폭 · --stamp-paper 종이 색 */
+:root { --stamp-paper: #fbfaf6; --stamp-r: 2.5px; --stamp-p: 7px; --stamp-pad: 5px; }
+@media (prefers-color-scheme: dark) { :root { --stamp-paper: #ecebe4; } }
+
+/* 그림자는 바깥 요소에 drop-shadow 로 — 구멍 모양을 따라 그린다 */
+pine-artwork { filter: drop-shadow(0 1px 1.5px rgba(0,0,0,.28)) drop-shadow(0 3px 6px rgba(0,0,0,.14)); }
+
+pine-artwork .pine-art {
+  box-sizing: border-box; padding: var(--stamp-pad);
+  border-radius: 0; box-shadow: none;
+  background: var(--stamp-paper);           /* padding 영역이 우표 종이가 된다(그림은 content 영역에 object-fit) */
+  -webkit-mask:
+    radial-gradient(circle var(--stamp-r) at 50% 50%, #0000 96%, #000 100%)
+      calc(var(--stamp-p) / -2) calc(var(--stamp-p) / -2) / var(--stamp-p) var(--stamp-p) round,
+    linear-gradient(#000 0 0) center / calc(100% - 2 * var(--stamp-r)) calc(100% - 2 * var(--stamp-r)) no-repeat;
+          mask:
+    radial-gradient(circle var(--stamp-r) at 50% 50%, #0000 96%, #000 100%)
+      calc(var(--stamp-p) / -2) calc(var(--stamp-p) / -2) / var(--stamp-p) var(--stamp-p) round,
+    linear-gradient(#000 0 0) center / calc(100% - 2 * var(--stamp-r)) calc(100% - 2 * var(--stamp-r)) no-repeat;
+}

@@ -1,0 +1,7 @@
+Marble Muse — 3D asset credits
+
+Marble Bust 01
+  Author:  Rico Cilliers
+  Source:  Poly Haven — https://polyhaven.com/a/marble_bust_01
+  License: CC0 1.0 Universal (public domain) — https://creativecommons.org/publicdomain/zero/1.0/
+  Files:   glTF geometry + 2k diffuse, normal (GL) and roughness maps, packed into bust-data.js

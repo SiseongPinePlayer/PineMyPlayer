@@ -1,0 +1,151 @@
+/* Christmas Card */
+
+/* 손글씨 글꼴(폴더 안 — OFL, fonts/OFL-*.txt). Bradley Hand 에 없는 글자를 이어 받는다.
+   한국어 Nanum Pen Script · 일본어 Yomogi · 중국어 간체 Long Cang · 번체 LXGW WenKai TC(상용자 5401자로 줄임) */
+@font-face { font-family: "Card KO"; src: url("fonts/NanumPenScript-Regular.ttf") format("truetype"); font-weight: 400; size-adjust: 150%; }   /* 가는 글꼴 — 400 으로 두어 700 에서 굵게 합성되게 */
+@font-face { font-family: "Card JA"; src: url("fonts/Yomogi-Regular.ttf") format("truetype"); font-weight: 400; size-adjust: 104%; }
+@font-face { font-family: "Card SC"; src: url("fonts/LongCang-Regular.ttf") format("truetype"); font-weight: 100 900; size-adjust: 108%; }
+@font-face { font-family: "Card TC"; src: url("fonts/LXGWWenKaiTC-Common.ttf") format("truetype"); font-weight: 100 900; }
+:root {
+  --bg1: #9dbcba; --bg2: #7ea4a1;
+  --ink: #ffffff;
+  --ink-soft: rgba(255, 255, 255, .78);
+  --accent: #c8665a;          /* 코랄 */
+  --accent-ink: #8e3a31;
+  --hand: "Bradley Hand", "Card KO", "Card JA", "Card SC", "Card TC", "Noteworthy", "Chalkboard SE", "Marker Felt", cursive;
+  --script: "Snell Roundhand", "Apple Chancery", cursive;
+  color-scheme: light;
+}
+body.evergreen { --bg1: #5a978a; --bg2: #3f7a6e; --accent: #e8836f; --accent-ink: #7a2b22; }
+
+html, body { margin: 0; height: 100%; overflow: hidden; }
+body { background: #1b2120; -webkit-user-select: none; user-select: none; font-family: var(--hand); }
+#titlebar { position: fixed; top: 0; left: 0; right: 0; height: calc(var(--pine-titlebar-height) + 6px); min-height: 28px; z-index: 50; }
+
+#stage { position: absolute; left: 50%; top: 50%; width: 1280px; height: 800px; transform-origin: 0 0; }
+#card { position: absolute; left: 16px; top: 16px; width: 1248px; height: 768px; border-radius: 28px; overflow: hidden;
+  background: linear-gradient(var(--bg1), var(--bg2)); color: var(--ink);
+  box-shadow: 0 20px 50px rgba(0,0,0,.45), 0 2px 6px rgba(0,0,0,.3); }
+.layer { position: absolute; left: 0; top: 0; display: block; pointer-events: none; }
+#snow { width: 1248px; height: 768px; }
+
+/* 인사말 */
+#greeting { position: absolute; left: 58px; top: 46px; width: 580px; text-shadow: 0 2px 10px rgba(30, 60, 58, .18); }
+#greeting h1 { margin: 0; font: 700 84px/1 var(--script); letter-spacing: -.5px; }
+#greeting h2 { margin: 2px 0 0 6px; font: 700 34px/1.1 var(--hand); color: #fff7f0; }
+#greeting h2 span { color: #fff; border-bottom: 3px solid var(--accent); }
+#greeting p { margin: 16px 0 0 8px; font: 700 18px/1.5 var(--hand); color: var(--ink-soft); }
+#sign { margin: 10px 30px 0 0; display: flex; flex-direction: column; align-items: flex-end; font: 700 18px/1.25 var(--hand); color: var(--ink-soft); }
+#sign b { font-size: 25px; color: #fff; }
+
+/* 폴라로이드 */
+#polaroid { position: absolute; left: 70px; top: 330px; width: 196px; margin: 0; padding: 12px 12px 0; box-sizing: border-box;
+  transform: rotate(-5deg); filter: drop-shadow(0 8px 10px rgba(20, 40, 38, .32)) drop-shadow(0 1px 1px rgba(0,0,0,.2)); z-index: 3; }
+/* 우표 종이: 가장자리에 반원 구멍(요철)을 뚫는다. 그림자는 #polaroid 의 drop-shadow 가 구멍 모양을 따라 그린다.
+   --perf-r 구멍 반지름 · --perf-p 구멍 간격(round 로 변마다 정수 개가 되게 늘고 줄어 모서리에 구멍이 맞는다) */
+#polaroid::before { content: ""; position: absolute; inset: -6px; z-index: -1; background: #fbfaf6;
+  --perf-r: 5px; --perf-p: 15px;
+  -webkit-mask:
+    radial-gradient(circle var(--perf-r) at 50% 50%, #0000 96%, #000 100%)
+      calc(var(--perf-p) / -2) calc(var(--perf-p) / -2) / var(--perf-p) var(--perf-p) round,
+    linear-gradient(#000 0 0) center / calc(100% - 2 * var(--perf-r)) calc(100% - 2 * var(--perf-r)) no-repeat;
+          mask:
+    radial-gradient(circle var(--perf-r) at 50% 50%, #0000 96%, #000 100%)
+      calc(var(--perf-p) / -2) calc(var(--perf-p) / -2) / var(--perf-p) var(--perf-p) round,
+    linear-gradient(#000 0 0) center / calc(100% - 2 * var(--perf-r)) calc(100% - 2 * var(--perf-r)) no-repeat; }
+/* 우표 안쪽 테두리 선 */
+#photo { outline: 1px solid rgba(60, 74, 73, .18); outline-offset: 3px; }
+#photo { position: relative; width: 172px; height: 172px; overflow: hidden; background: linear-gradient(135deg, var(--accent), #8e3a31); }
+#photoPh { position: absolute; inset: 0; display: grid; place-items: center; font: 700 70px/1 var(--hand); color: rgba(255,255,255,.85); }
+#art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+#caption { height: 44px; display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 4px;
+  font: 700 17px/1.1 var(--hand); color: #3b4a49; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.tape { position: absolute; width: 70px; height: 22px; background: rgba(240, 228, 200, .72); box-shadow: 0 1px 2px rgba(0,0,0,.12); z-index: 2; }
+#tape1 { left: -16px; top: -6px; transform: rotate(-32deg); }
+#tape2 { right: -16px; top: -6px; transform: rotate(30deg); }
+
+/* 곡 정보 · 손그림 버튼 */
+#info { position: absolute; left: 300px; top: 326px; width: 330px; z-index: 3; }
+#kicker { font: 700 17px/1 var(--hand); color: var(--ink-soft); }
+#title { margin-top: 8px; font: 700 30px/1.08 var(--hand); max-height: 2.2em; overflow: hidden;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; word-break: break-word; }
+#artist { margin-top: 4px; font: 700 19px/1.2 var(--hand); color: var(--ink-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#prog { margin-top: 10px; width: 290px; height: 26px; cursor: pointer; }
+#prog svg, #vol svg { display: block; overflow: visible; }
+#times { width: 290px; display: flex; justify-content: space-between; font: 700 13px/1 var(--hand); color: var(--ink-soft); }
+#buttons { margin-top: 8px; display: flex; align-items: center; gap: 12px; }
+.hb { padding: 0; border: none; background: none; cursor: pointer; color: #fff; display: grid; place-items: center; }
+.hb svg { display: block; overflow: visible; }
+.hb:hover { transform: rotate(-4deg) scale(1.04); }
+.hb:active { transform: scale(.94); }
+#modes { margin-top: 6px; display: flex; align-items: center; gap: 14px; }
+.word { padding: 2px 2px 4px; border: none; background: none; cursor: pointer; font: 700 16px/1 var(--hand); color: rgba(255,255,255,.6);
+  background-image: none; background-repeat: no-repeat; background-position: 0 100%; }
+.word.on { color: #fff; box-shadow: inset 0 -3px 0 var(--accent); }
+#vol { width: 104px; height: 24px; cursor: ew-resize; touch-action: none; }
+
+/* 손그림 상자 */
+.hbox { position: absolute; z-index: 3; }
+.hbox .frame { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+#playlist { left: 672px; top: 44px; width: 524px; height: 396px; }
+#meter { left: 672px; top: 462px; width: 524px; height: 122px; }
+
+#plHead { position: absolute; left: 26px; right: 62px; top: 16px; height: 36px; display: flex; align-items: baseline; gap: 12px; }
+#plTitle { font: 700 28px/1 var(--hand); }
+#plName { position: relative; min-width: 0; max-width: 250px; display: inline-flex; align-items: baseline; cursor: pointer;
+  font: 700 18px/1 var(--hand); color: var(--ink-soft); }
+#plNameText { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+#plName::after { content: "▾"; margin-left: 4px; font-size: 13px; }
+#plSel { position: absolute; inset: -4px; opacity: 0; cursor: pointer; font-size: 13px; }
+#plCount { margin-left: auto; white-space: nowrap; font: 700 15px/1 var(--hand); color: var(--ink-soft); }
+#plScroll { position: absolute; left: 22px; right: 22px; top: 60px; bottom: 16px; overflow-y: auto; scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(transparent 0, #000 10px, #000 calc(100% - 22px), transparent 100%);
+          mask-image: linear-gradient(transparent 0, #000 10px, #000 calc(100% - 22px), transparent 100%); }
+#plScroll::-webkit-scrollbar { display: none; }
+#plInner { position: relative; }
+.row { position: absolute; left: 0; right: 0; height: 31px; display: flex; align-items: center; gap: 10px; padding: 0 6px; box-sizing: border-box;
+  font: 700 18px/1 var(--hand); color: rgba(255,255,255,.9); border-radius: 8px; cursor: default; }
+.row .n { width: 28px; flex: none; text-align: right; font-size: 14px; color: rgba(255,255,255,.55); }
+.row .ti { flex: 0 1 auto; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.row .ar { flex: 1 1 0; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 15px; color: rgba(255,255,255,.6); }
+.row .tm { flex: none; font-size: 14px; color: rgba(255,255,255,.6); }
+.row:hover { background: rgba(255,255,255,.08); }
+.row.current { color: #fff; }   /* 배경 없이 코랄 별로만 표시 */
+
+.row.current .n { font-size: 0; }
+.row.current .n::before { content: "★"; font-size: 17px; color: var(--accent); }   /* 지금 곡 — 코랄 별 */
+
+#meterHead { position: absolute; left: 26px; top: 12px; font: 700 20px/1 var(--hand); }
+#meterCv { position: absolute; left: 18px; top: 36px; width: 488px; height: 78px; }
+
+/* 구매 안내 — 아래 눈 언덕 위 */
+#store { position: absolute; left: 0; right: 0; bottom: 22px; z-index: 4; display: flex; justify-content: center; align-items: baseline; gap: 10px;
+  font: 700 18px/1 var(--hand); color: #3d5f61; }
+#store[hidden] { display: none; }
+body.evergreen #store { color: #2f5c47; }
+#storeBtn { padding: 4px 4px 6px; border: none; background: none; cursor: pointer; font: 700 20px/1 var(--hand); color: var(--accent-ink);
+  box-shadow: inset 0 -3px 0 var(--accent); transition: transform .15s; }
+#storeBtn b { display: inline-block; transition: transform .15s; }
+#storeBtn:hover { transform: rotate(-1.5deg); }
+#storeBtn:hover b { transform: translateX(4px); }
+
+/* 곡 글의 언어별 한자 글꼴(card.js 가 lang-* 를 붙인다) — 같은 한자라도 일본어 · 간체 · 번체 글꼴이 다르다 */
+.lang-ja { --hand: "Bradley Hand", "Card JA", "Card KO", "Card TC", "Noteworthy", cursive; }
+.lang-sc { --hand: "Bradley Hand", "Card SC", "Card TC", "Card KO", "Noteworthy", cursive; }
+.lang-tc { --hand: "Bradley Hand", "Card TC", "Card SC", "Card KO", "Noteworthy", cursive; }
+.lang-ja, .lang-sc, .lang-tc { font-family: var(--hand); }
+
+/* 한 · 중 · 일 글꼴은 위아래가 Bradley Hand 보다 크다 — 줄 상자는 첫 글꼴(Bradley Hand: 위 0.85em)로 정해지는데
+   나눔손펜(150%)은 글자 윗부분이 기준선 위 1.2em 까지 올라간다. 말줄임으로 넘친 곳을 자르는 칸은 위에 안쪽 여백을 주고
+   같은 만큼 바깥 여백을 당겨, 줄 간격은 그대로 두고 잘리는 선만 위로 올린다 */
+.row { line-height: 1.5; }
+.row .ti, .row .ar { line-height: 1.5; padding-top: .35em; margin-top: -.35em; }
+#title { display: block; line-height: 1.5; max-height: none; padding-top: .35em; margin-top: calc(8px - .35em); }   /* 두 줄 자르기는 card.js fitTitle */
+#artist { line-height: 1.5; padding-top: .35em; margin-top: calc(4px - .35em); }
+#caption { display: block; line-height: 44px; }   /* 가운데 정렬 + 말줄임: flex 로 두면 긴 글의 앞이 잘린다 */
+#plName { line-height: 1.45; }
+#plNameText { line-height: 1.45; padding-top: .35em; margin-top: -.35em; }
+/* 재생목록 첫 줄도 — 스크롤 칸 위에 여백을 두고, 위쪽 흐림은 그 여백 안에서 끝나게 */
+#plScroll { top: 50px; padding-top: 10px; box-sizing: border-box;
+  -webkit-mask-image: linear-gradient(transparent 0, #000 6px, #000 calc(100% - 22px), transparent 100%);
+          mask-image: linear-gradient(transparent 0, #000 6px, #000 calc(100% - 22px), transparent 100%); }

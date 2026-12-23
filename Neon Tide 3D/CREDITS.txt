@@ -1,0 +1,10 @@
+Neon Tide 3D — 3D model credits (models.js)
+
+All three models come from Poly Haven (polyhaven.com) under CC0 1.0 Universal (public domain):
+  Boombox              — Thomas Paul Mouilleron   polyhaven.com/a/boombox
+  Rubber Duck Toy      — Plat251                  polyhaven.com/a/rubber_duck_toy
+  Bronze Whale Statue  — Tina                     polyhaven.com/a/bronze_whale_statue   (pedestal hidden in the shader)
+License: creativecommons.org/publicdomain/zero/1.0/ — glTF geometry and 1k diffuse textures are packed into models.js.
+
+Pine Wind scene — the pine tree (pine-model.js) is a procedural low-poly model made for this MyPlayer
+(own work, no third-party asset), packed with the pine-3d-model-myplayer skill's pack_models.py.

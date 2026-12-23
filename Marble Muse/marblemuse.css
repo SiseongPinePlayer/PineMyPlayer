@@ -1,0 +1,84 @@
+/* Neon Tide — always a night scene, in light and dark mode alike */
+:root {
+  color-scheme: dark;
+  --pine-bg: #03051a;
+  --pine-panel: #0b1030;
+  --pine-text: #eef1ff;
+  --pine-muted: rgba(205, 212, 255, 0.62);
+  --pine-line: rgba(140, 160, 255, 0.18);
+  --pine-accent: #7fb2ff;
+  --pine-accent-text: #050822;
+  --glow: #8a7bff;
+}
+
+html, body { margin: 0; height: 100%; overflow: hidden; background: #02040f; color: var(--pine-text);
+  font-family: -apple-system, "SF Pro Display", "Apple SD Gothic Neo", sans-serif; }
+
+#scene { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+
+#titlebar { position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+  height: calc(var(--pine-titlebar-height) + 6px); min-height: 28px; }
+
+/* auto-hiding overlay */
+.ui { transition: opacity 0.8s ease, transform 0.8s ease; }
+body.idle .ui { opacity: 0; pointer-events: none; }
+body.idle #dock { transform: translateY(14px); }
+body.idle { cursor: none; }
+
+#info { position: fixed; z-index: 10; left: 28px; right: 28px; top: calc(var(--pine-titlebar-height) + 18px);
+  text-shadow: 0 0 18px rgba(120, 140, 255, 0.55); pointer-events: none; }
+#title { font-size: 26px; font-weight: 300; letter-spacing: 0.04em;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#artist { margin-top: 4px; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--pine-muted);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* lyrics float above the water */
+#caption { position: fixed; z-index: 5; left: 8%; right: 8%; bottom: 128px; text-align: center; pointer-events: none;
+  --pine-caption-sung: #ffffff; --pine-caption-unsung: rgba(200, 210, 255, 0.45);
+  text-shadow: 0 0 14px rgba(140, 120, 255, 0.8), 0 0 2px rgba(0, 0, 0, 0.6); }
+#caption .pine-caption-current { font-size: 22px; font-weight: 500; color: #fff; }
+#caption .pine-caption-next { font-size: 14px; opacity: 0.55; margin-top: 6px; }
+body.no-lyrics #caption { display: none; }
+
+#dock { position: fixed; z-index: 20; left: 50%; bottom: 18px; translate: -50% 0;
+  width: min(760px, calc(100% - 36px)); box-sizing: border-box;
+  display: flex; align-items: center; gap: 16px; padding: 12px 18px 12px 12px; border-radius: 20px;
+  background: rgba(10, 14, 45, 0.42); border: 1px solid rgba(150, 160, 255, 0.16);
+  backdrop-filter: blur(22px) saturate(1.4); -webkit-backdrop-filter: blur(22px) saturate(1.4);
+  box-shadow: 0 10px 40px rgba(0, 0, 20, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.06); }
+
+#art { flex: none; width: 58px; height: 58px; border-radius: 12px; overflow: hidden;
+  box-shadow: 0 0 24px rgba(120, 110, 255, 0.35); background: rgba(255, 255, 255, 0.06); }
+#art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+#art img[hidden] { display: none; }
+
+#mid { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+#row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+
+#dock .pine-btn { color: var(--pine-text); }
+#dock .pine-btn.on { color: var(--pine-accent); }
+#dock .pine-btn-play { background: linear-gradient(135deg, #6fd3ff, #8a6bff 55%, #ff5bd8);
+  color: #fff; box-shadow: 0 0 18px rgba(140, 110, 255, 0.6); }
+#dock input[type=range] { accent-color: #9a8cff; }
+
+@media (max-width: 700px) {
+
+  #title { font-size: 20px; }
+}
+
+/* 3D additions */
+#right { display: flex; align-items: center; gap: 10px; }
+#right pine-volume { width: 130px; }
+#nextScene { width: 30px; height: 30px; display: grid; place-items: center; border: 0; border-radius: 50%;
+  background: transparent; cursor: pointer; }
+#sceneName { position: fixed; z-index: 10; right: 28px; top: calc(var(--pine-titlebar-height) + 22px);
+  font-size: 12px; letter-spacing: 0.3em; text-transform: uppercase; color: rgba(230, 235, 255, 0.85);
+  text-shadow: 0 0 12px rgba(140, 140, 255, 0.9); opacity: 0; transition: opacity 1.2s ease; pointer-events: none; }
+#sceneName.show { opacity: 1; }
+#nogl { position: fixed; inset: 0; display: grid; place-items: center; color: var(--pine-muted); font-size: 15px; }
+#nogl[hidden] { display: none; }
+@media (max-width: 700px) { #right pine-volume { display: none; } }
+
+/* Marble Muse */
+#scene { cursor: grab; }
+#scene.dragging { cursor: grabbing; }

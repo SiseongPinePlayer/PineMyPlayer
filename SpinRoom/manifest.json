@@ -1,0 +1,47 @@
+{
+  "id": "user.spinroom",
+  "name": "Spin Room",
+  "version": "1.0.0",
+  "author": "Siseong Ahn",
+  "api": 2,
+  "entry": "index.html",
+  "window": { "width": 1120, "height": 720, "minWidth": 760, "minHeight": 500, "resizable": true, "titlebar": "transparent" },
+  "permissions": ["playback", "library", "artwork", "audio"],
+  "settings": [
+    { "key": "colorMode", "type": "choice", "label": "Colors", "default": "album",
+      "options": [ { "value": "album", "label": "From the album" }, { "value": "custom", "label": "My colors" } ] },
+    { "key": "recordStyle", "type": "choice", "label": "Record", "default": "black",
+      "options": [ { "value": "auto", "label": "Album's choice" }, { "value": "colored", "label": "Colored vinyl" }, { "value": "cream", "label": "Cream" }, { "value": "black", "label": "Black" } ] },
+    { "key": "placement", "type": "choice", "label": "Record placement", "default": "center",
+      "options": [ { "value": "left", "label": "Left" }, { "value": "center", "label": "Center" }, { "value": "right", "label": "Right" } ] },
+    { "key": "timeOfDay", "type": "choice", "label": "Time of day", "default": "auto",
+      "options": [ { "value": "auto", "label": "Follow the clock" }, { "value": "morning", "label": "Morning" }, { "value": "noon", "label": "Noon" }, { "value": "sunset", "label": "Sunset" }, { "value": "night", "label": "Night" } ] },
+    { "key": "visitors", "type": "bool", "label": "Visitors", "default": true },
+    { "key": "maxVisitors", "type": "number", "label": "Number of visitors", "default": 18, "min": 1, "max": 32, "step": 1 },
+    { "key": "bgColor", "type": "color", "label": "Background (my colors)", "default": "#ecd9d6" },
+    { "key": "deckColor", "type": "color", "label": "Turntable (my colors)", "default": "#2f5f45" },
+    { "key": "recordColor", "type": "color", "label": "Record (my colors)", "default": "#efe9e4" },
+    { "key": "armColor", "type": "color", "label": "Tonearm (my colors)", "default": "#f4f1ea" },
+    { "key": "textColor", "type": "color", "label": "Text (my colors)", "default": "#2c4a3a" }
+  ],
+  "localizations": {
+    "ko": {
+      "name": "스핀 룸",
+      "settings": { "colorMode": "색", "recordStyle": "레코드", "placement": "레코드 위치", "timeOfDay": "시간대",
+        "visitors": "방문자", "maxVisitors": "방문자 수", "bgColor": "배경 (내 색)", "deckColor": "턴테이블 (내 색)", "recordColor": "레코드 (내 색)",
+        "armColor": "톤암 (내 색)", "textColor": "글자 (내 색)" },
+      "options": {
+        "colorMode": { "album": "앨범에서", "custom": "내 색" },
+        "recordStyle": { "auto": "앨범에 맞게", "colored": "컬러 바이닐", "cream": "크림", "black": "블랙" },
+        "placement": { "left": "왼쪽", "center": "가운데", "right": "오른쪽" },
+        "timeOfDay": { "auto": "시계 따라", "morning": "아침", "noon": "한낮", "sunset": "노을", "night": "밤" }
+      },
+      "strings": {
+        "Now Playing": "지금 재생 중", "Not playing": "재생 중 아님", "Put a record on.": "레코드를 올려 보세요.",
+        "Side {s} · {n}/{m}": "{s}면 · {n}/{m}", "Played Today {n}": "오늘 {n}곡", "Crate": "음반 상자",
+        "Previous": "이전", "Play / Pause": "재생 / 일시정지", "Next": "다음", "Close": "닫기", "Untitled": "제목 없음",
+        "Volume": "볼륨", "Start / Stop": "시작 / 정지", "Playlists": "플레이리스트"
+      }
+    }
+  }
+}

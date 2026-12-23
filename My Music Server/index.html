@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Music Server</title>
+<link rel="stylesheet" href="pine://sdk/pine.css">
+<link rel="stylesheet" href="myplayer.css">
+<script src="pine://sdk/pine.js"></script>
+</head>
+<body>
+<div id="titlebar" data-pine-drag></div>
+<div id="app">
+
+  <!-- ── 상단: 뮤직 서버 본체(전면 패널) ── -->
+  <section id="server" data-pine-drag>
+    <div id="chassis">
+      <div id="badge">
+        <div id="led" title="Power"></div>
+        <div id="brand">Music Server</div>
+      </div>
+
+      <!-- 전면 디스플레이 -->
+      <div id="display">
+        <div id="artBox"><img id="art" alt="" hidden><span id="artPh">♪</span></div>
+        <div id="info">
+          <div id="dTitle">—</div>
+          <div id="dArtist"></div>
+          <div id="dAlbum"></div>
+          <div id="dMeta">
+            <span id="dState" class="tag">STOP</span>
+            <span id="dFormat" class="tag"></span>
+            <span id="dRate" class="tag"></span>
+            <span id="dMode" class="tag"></span>
+          </div>
+          <div id="dSeek">
+            <span id="tPos">0:00</span>
+            <div id="bar" data-pine-drag="off"><div id="barFill"></div><div id="barKnob"></div></div>
+            <span id="tDur">0:00</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 하드웨어 단추 -->
+      <div id="controls">
+        <pine-transport id="transport" buttons="shuffle prev play next repeat"></pine-transport>
+        <div id="volRow"><span class="lbl">VOLUME</span><pine-volume id="volume"></pine-volume></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 중앙: L / R 애널라이저 ── -->
+  <section id="analyzer" aria-label="Analyzer">
+    <div class="an" id="anL"><div class="anHead"><b>L</b><span class="anDb" id="dbL">-∞ dB</span></div><canvas id="cvL"></canvas></div>
+    <div class="an" id="anR"><div class="anHead"><b>R</b><span class="anDb" id="dbR">-∞ dB</span></div><canvas id="cvR"></canvas></div>
+  </section>
+
+  <!-- ── 하단: 플레이리스트 · 음악 목록 · 업커밍 ── -->
+  <section id="lists">
+    <div class="pane" id="paneLists" data-pine-drop="playlists">
+      <div class="paneHead"><span data-pine-i18n>Playlists</span></div>
+      <div class="paneBody"><pine-playlists id="playlists" data-pine-drop="off"></pine-playlists></div>
+    </div>
+
+    <div class="pane" id="paneMusic">
+      <div class="paneHead">
+        <pine-list-info id="listinfo"></pine-list-info>
+        <pine-search id="search" for="tracks"></pine-search>
+      </div>
+      <pine-tracklist id="tracks" columns="index title artist album time type"></pine-tracklist>
+    </div>
+
+    <div class="pane" id="paneNext">
+      <div class="paneHead"><span data-pine-i18n>Up Next</span><span id="nextMode" class="tag" hidden data-pine-i18n>Shuffle</span></div>
+      <ol id="upNext" class="paneBody"></ol>
+    </div>
+  </section>
+</div>
+<script src="server.js"></script>
+</body>
+</html>
