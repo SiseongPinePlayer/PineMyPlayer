@@ -94,7 +94,9 @@ A sunset gradient with a spectrum, in two versions.
 The standard player, with the album art of the current song framed like a postage stamp. This is a theme only.  
 [⬇ StandardStamp.myplayer](../../releases/latest/download/StandardStamp.myplayer)
 
-> The screenshots are previews rendered outside the app, with simulated audio and a sample cover. Some are shown with the bottom control bar hidden.
+<img src="docs/screenshots/StandardStamp.jpg" alt="Standard Stamp" width="74%"> <img src="docs/screenshots/StandardStamp-art.jpg" alt="Standard Stamp — album art close-up" width="24%">
+
+> The screenshots are previews rendered outside the app, with simulated audio, sample songs and a sample cover. Some are shown with the bottom control bar hidden.
 
 ## Development
 
