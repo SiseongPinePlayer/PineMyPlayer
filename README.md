@@ -103,3 +103,8 @@ tools/release.sh --publish v2026.12.23 # 패키징한 뒤 GitHub 릴리스를 �
 - 3D 모델(CC0): Poly Haven의 Marble Bust 01, Boombox, Rubber Duck Toy, Bronze Whale Statue, three.js 예제의 RobotExpressive(Tomás Laulhé).
   자세한 출처는 각 폴더의 `CREDITS.txt`에 있습니다.
 - 글꼴(SIL Open Font License): Christmas Card의 Nanum Pen Script, Yomogi, Long Cang, LXGW WenKai TC. 라이선스 전문은 `Christmas Card/fonts/OFL-*.txt`에 있습니다.
+
+## 라이선스 / License
+
+코드는 [MIT 라이선스](LICENSE)로 배포합니다. 함께 들어 있는 3D 모델(CC0)과 글꼴(SIL OFL)은 각자의 라이선스를 따릅니다.
+Code is released under the [MIT License](LICENSE); bundled 3D models (CC0) and fonts (SIL OFL) keep their own licenses.
