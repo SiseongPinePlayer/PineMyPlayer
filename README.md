@@ -5,7 +5,7 @@ Custom player designs (MyPlayers) for Pine Player on macOS.
 
 ## 설치 / Install
 
-1. 아래 표에서 `.myplayer` 파일을 내려받습니다. 전체 목록은 [Releases](../../releases/latest)에 있습니다.
+1. 아래 목록에서 `.myplayer` 파일을 내려받습니다. 전체 목록은 [Releases](../../releases/latest)에 있습니다.
 2. 내려받은 파일을 더블클릭하면 Pine Player에 설치됩니다.
 3. **윈도우 › 마이 플레이어**에서 이름을 골라 엽니다.
 
@@ -13,19 +13,77 @@ Custom player designs (MyPlayers) for Pine Player on macOS.
 
 Download a `.myplayer` file, double-click it, then choose it in **Window › My Player**.
 
-| MyPlayer | 설명 | 다운로드 |
-|---|---|---|
-| Neon Tide | 빛나는 네온 리본과 수면 반사가 음악에 맞춰 출렁이는 비주얼라이저 | [NeonTide.myplayer](../../releases/latest/download/NeonTide.myplayer) |
-| Neon Tide 3D | WebGL 3D 장면 9개(크리스털, 성운, 터널, 지형, 프랙털, 붐박스, 오리, 고래, 소나무 숲)가 곡마다 랜덤으로 바뀌는 비주얼라이저 | [NeonTide3D.myplayer](../../releases/latest/download/NeonTide3D.myplayer) |
-| Marble Muse | 대리석 흉상과 스펙트럼 링, 거울 바닥의 3D 무대 | [MarbleMuse.myplayer](../../releases/latest/download/MarbleMuse.myplayer) |
-| Robo Groove | 음악 템포에 맞춰 춤추는 3D 로봇 | [RoboGroove.myplayer](../../releases/latest/download/RoboGroove.myplayer) |
-| Reel Deck | 세로형 클래식 오픈릴 테이프 덱 | [ReelDeck.myplayer](../../releases/latest/download/ReelDeck.myplayer) |
-| SpinRoom | 앨범 색으로 물드는 방 안의 턴테이블 | [SpinRoom.myplayer](../../releases/latest/download/SpinRoom.myplayer) |
-| My Music Server | 블랙 알루미늄 뮤직 서버 콘셉트, 전면 디스플레이와 L/R 애널라이저 | [MyMusicServer.myplayer](../../releases/latest/download/MyMusicServer.myplayer) |
-| Christmas Card | 손글씨 크리스마스 카드 | [ChristmasCard.myplayer](../../releases/latest/download/ChristmasCard.myplayer) |
-| Standard Stamp | 기본 플레이어에서 앨범아트만 우표처럼 꾸민 테마 | [StandardStamp.myplayer](../../releases/latest/download/StandardStamp.myplayer) |
-| Sunset | 저녁 노을 그라데이션과 스펙트럼 | [Sunset.myplayer](../../releases/latest/download/Sunset.myplayer) |
-| Sunset2 | 노을 테마 두 번째 버전 | [Sunset2.myplayer](../../releases/latest/download/Sunset2.myplayer) |
+## MyPlayers
+
+### Neon Tide
+
+빛나는 네온 리본과 수면 반사가 음악에 맞춰 출렁이는 비주얼라이저  
+[⬇ NeonTide.myplayer](../../releases/latest/download/NeonTide.myplayer)
+
+<img src="docs/screenshots/NeonTide.jpg" alt="Neon Tide">
+
+### Neon Tide 3D
+
+WebGL 3D 장면 9개(크리스털, 성운, 터널, 지형, 프랙털, 붐박스, 오리, 고래, 소나무 숲)가 곡마다 랜덤으로 바뀌는 비주얼라이저  
+[⬇ NeonTide3D.myplayer](../../releases/latest/download/NeonTide3D.myplayer)
+
+<img src="docs/screenshots/NeonTide3D.jpg" alt="Neon Tide 3D" width="49%"> <img src="docs/screenshots/NeonTide3D-2.jpg" alt="Neon Tide 3D" width="49%">
+
+### Marble Muse
+
+대리석 흉상과 스펙트럼 링, 거울 바닥의 3D 무대  
+[⬇ MarbleMuse.myplayer](../../releases/latest/download/MarbleMuse.myplayer)
+
+<img src="docs/screenshots/MarbleMuse.jpg" alt="Marble Muse">
+
+### Robo Groove
+
+음악 템포에 맞춰 춤추는 3D 로봇  
+[⬇ RoboGroove.myplayer](../../releases/latest/download/RoboGroove.myplayer)
+
+<img src="docs/screenshots/RoboGroove.jpg" alt="Robo Groove">
+
+### Reel Deck
+
+세로형 클래식 오픈릴 테이프 덱  
+[⬇ ReelDeck.myplayer](../../releases/latest/download/ReelDeck.myplayer)
+
+<img src="docs/screenshots/ReelDeck.jpg" alt="Reel Deck">
+
+### SpinRoom
+
+앨범 색으로 물드는 방 안의 턴테이블  
+[⬇ SpinRoom.myplayer](../../releases/latest/download/SpinRoom.myplayer)
+
+<img src="docs/screenshots/SpinRoom.jpg" alt="SpinRoom">
+
+### My Music Server
+
+블랙 알루미늄 뮤직 서버 콘셉트, 전면 디스플레이와 L/R 애널라이저  
+[⬇ MyMusicServer.myplayer](../../releases/latest/download/MyMusicServer.myplayer)
+
+<img src="docs/screenshots/MyMusicServer.jpg" alt="My Music Server">
+
+### Christmas Card
+
+손글씨 크리스마스 카드  
+[⬇ ChristmasCard.myplayer](../../releases/latest/download/ChristmasCard.myplayer)
+
+<img src="docs/screenshots/ChristmasCard.jpg" alt="Christmas Card">
+
+### Sunset
+
+저녁 노을 그라데이션과 스펙트럼 (두 가지 버전)  
+[⬇ Sunset.myplayer](../../releases/latest/download/Sunset.myplayer) · [⬇ Sunset2.myplayer](../../releases/latest/download/Sunset2.myplayer)
+
+<img src="docs/screenshots/Sunset.jpg" alt="Sunset" width="300"> <img src="docs/screenshots/Sunset2.jpg" alt="Sunset" width="300">
+
+### Standard Stamp
+
+기본 플레이어에서 지금 곡의 앨범아트만 우표처럼 꾸민 테마  
+[⬇ StandardStamp.myplayer](../../releases/latest/download/StandardStamp.myplayer)
+
+> 스크린샷은 앱 없이 렌더링한 미리보기라 가짜 음악 데이터를 쓰고, 일부 화면은 아래쪽 컨트롤 바를 숨긴 상태입니다.
 
 ## 직접 고치기 / Develop
 
