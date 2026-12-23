@@ -106,5 +106,5 @@ tools/release.sh --publish v2026.12.23 # 패키징한 뒤 GitHub 릴리스를 �
 
 ## 라이선스 / License
 
-코드는 [MIT 라이선스](LICENSE)로 배포합니다. 함께 들어 있는 3D 모델(CC0)과 글꼴(SIL OFL)은 각자의 라이선스를 따릅니다.
+코드는 [MIT 라이선스](LICENSE)로 배포합니다. 함께 들어 있는 3D 모델(CC0, 각 폴더의 `CREDITS.txt`)과 글꼴(SIL OFL 1.1, `Christmas Card/fonts/OFL-*.txt`)은 MIT 라이선스에 포함되지 않으며 각자의 라이선스를 따릅니다.
 Code is released under the [MIT License](LICENSE); bundled 3D models (CC0) and fonts (SIL OFL) keep their own licenses.

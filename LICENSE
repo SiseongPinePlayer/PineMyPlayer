@@ -20,8 +20,3 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
----
-
-Third-party assets bundled in this repository keep their own licenses:
-- 3D models (CC0 1.0): see the CREDITS.txt file in each MyPlayer folder.
-- Fonts in "Christmas Card/fonts" (SIL Open Font License 1.1): see the OFL-*.txt files there.
